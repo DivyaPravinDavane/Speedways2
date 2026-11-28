@@ -101,7 +101,7 @@ export const ENTERPRISE_CLIENTS: EnterpriseClient[] = [
 export default function ClientLogosMarquee({
   hideHeader = false,
   className = "",
-  fadeColor = "from-slate-50",
+  fadeColor = "from-[#2E2134]",
 }: {
   hideHeader?: boolean;
   className?: string;
@@ -111,8 +111,8 @@ export default function ClientLogosMarquee({
     <div className={`overflow-hidden relative ${className}`}>
       {!hideHeader && (
         <div className="max-w-7xl mx-auto px-4 mb-6 text-center">
-          <span className="text-[11px] uppercase tracking-widest font-extrabold text-slate-500">
-            Trusted by Procurement & Corporate Travel Desks at India&apos;s Leading Enterprises
+          <span className="text-[11px] uppercase tracking-widest font-extrabold text-[#9D8D8F]">
+            Trusted by Procurement &amp; Corporate Travel Desks at India&apos;s Leading Enterprises
           </span>
         </div>
       )}
@@ -130,7 +130,7 @@ export default function ClientLogosMarquee({
           {ENTERPRISE_CLIENTS.map((client, idx) => (
             <div
               key={idx}
-              className="group relative flex items-center justify-center px-6 py-3 rounded-2xl bg-white border border-slate-200/90 shadow-2xs hover:shadow-lg hover:border-green-400 hover:-translate-y-0.5 transition-all duration-300 min-w-[180px] sm:min-w-[210px] h-20 shrink-0"
+              className="group relative flex items-center justify-center px-6 py-3 rounded-xl bg-[#F5F2F5] border border-[#5A5560] shadow-md hover:border-[#FAED26] hover:-translate-y-0.5 transition-all duration-300 min-w-[180px] sm:min-w-[210px] h-20 shrink-0"
               title={client.name}
             >
               <div className="relative w-full h-full flex items-center justify-center">

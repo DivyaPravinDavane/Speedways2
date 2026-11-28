@@ -136,38 +136,40 @@ export default function MovingVehicleSegments({
 
   return (
     <div className="w-full">
-      {/* 2-Column Catalogue Layout */}
-      <div className="bg-white rounded-3xl p-6 sm:p-8 border border-green-200 shadow-xl">
+      {/* 2-Column Editorial Fleet Catalogue */}
+      <div className="bg-[#2E2134] rounded-2xl p-6 sm:p-8 border border-[#5A5560]/60 shadow-[0_20px_50px_-15px_rgba(18,10,24,0.8)]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
           {displayedSegments.map((seg) => (
             <div
               key={seg.id}
               onClick={() => onSelectSegment?.(seg.name)}
-              className="flex items-start gap-4 sm:gap-5 pb-5 border-b border-slate-100 last:border-b-0 md:[&:nth-last-child(-n+2)]:border-b-0 group cursor-pointer"
+              className="flex items-start gap-4 sm:gap-5 pb-6 border-b border-[#5A5560]/40 last:border-b-0 md:[&:nth-last-child(-n+2)]:border-b-0 group cursor-pointer"
             >
-              {/* Image Thumbnail matching user image */}
-              <div className="relative w-32 sm:w-40 h-24 sm:h-28 rounded-2xl overflow-hidden bg-slate-100 shrink-0 border border-slate-200 shadow-2xs">
+              {/* Image Thumbnail */}
+              <div className="relative w-32 sm:w-44 h-24 sm:h-28 rounded-lg overflow-hidden bg-[#221728] shrink-0 border border-[#5A5560]/60 group-hover:border-[#FAED26] transition-colors shadow-md">
                 <Image
                   src={seg.image}
                   alt={seg.name}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-300"
+                  className="object-cover cinematic-photo-grade group-hover:scale-105 transition-transform duration-500"
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2E2134]/50 via-transparent to-transparent pointer-events-none" />
               </div>
 
-              {/* Typography matching user layout */}
-              <div className="space-y-1 min-w-0 flex-1">
+              {/* Typography */}
+              <div className="space-y-1.5 min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h4 className="text-base sm:text-lg font-black text-slate-900 group-hover:text-green-700 transition-colors">
+                  <h4 className="font-display text-xl sm:text-2xl font-bold uppercase text-[#F5F2F5] group-hover:text-[#FAED26] transition-colors tracking-wide">
                     {seg.name}
                   </h4>
-                  <span className="text-[10px] font-bold text-green-700 bg-green-50 px-2 py-0.5 rounded border border-green-200 shrink-0">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#2E2134] bg-[#FAED26] px-2 py-0.5 rounded shrink-0">
                     {seg.category}
                   </span>
                 </div>
-                <div className="text-xs sm:text-sm text-slate-500 font-medium line-clamp-1 sm:line-clamp-2">
+                <div className="text-xs sm:text-sm text-[#9D8D8F] font-medium line-clamp-1 sm:line-clamp-2">
                   {seg.models}
                 </div>
+                <div className="h-[1px] w-12 bg-[#FAED26]/40 group-hover:w-24 group-hover:bg-[#FAED26] transition-all duration-300" />
               </div>
             </div>
           ))}

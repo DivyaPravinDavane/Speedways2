@@ -49,20 +49,20 @@ export default function VisionMissionPromiseAnimated() {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.18,
-        delayChildren: 0.1,
+        staggerChildren: 0.16,
+        delayChildren: 0.08,
       },
     },
   };
 
   const cardVariants = {
-    hidden: { opacity: 0, y: 35 },
+    hidden: { opacity: 0, y: 30 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
         duration: 0.6,
-        ease: [0.22, 1, 0.36, 1],
+        ease: [0.22, 1, 0.36, 1] as const,
       },
     },
   };
@@ -75,54 +75,57 @@ export default function VisionMissionPromiseAnimated() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, margin: "-80px" }}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7"
       >
         {PILLARS.map((pillar, idx) => {
           return (
             <motion.div
               key={pillar.id}
               variants={cardVariants}
-              whileHover={{ y: -8 }}
+              whileHover={{ y: -6 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
-              className="relative flex flex-col justify-between rounded-3xl overflow-hidden bg-[#0B1A2C] border border-slate-800 shadow-xl hover:shadow-[0_20px_45px_-12px_rgba(15,23,42,0.45)] hover:border-green-500/50 transition-all duration-300 group"
+              className="relative flex flex-col justify-between rounded-xl overflow-hidden bg-[#2E2134] border border-[#5A5560]/60 shadow-[0_18px_40px_-14px_rgba(18,10,24,0.75)] hover:border-[#FAED26]/75 transition-all duration-300 group"
             >
-              {/* Subtle Ambient Hover Glow */}
-              <div className="absolute -inset-0.5 bg-gradient-to-b from-green-500/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl pointer-events-none" />
-
-              {/* Upper Portion: Photography with Smooth Parallax Zoom */}
-              <div className="relative w-full h-[240px] sm:h-[260px] overflow-hidden bg-slate-900">
+              {/* Upper Portion: Cinematic Photography with Deep Purple Blend */}
+              <div className="relative w-full h-[230px] sm:h-[250px] overflow-hidden bg-[#261A2C]">
                 <Image
                   src={pillar.image}
                   alt={pillar.alt}
                   fill
-                  className="object-cover group-hover:scale-108 transition-transform duration-700 ease-out"
+                  className="object-cover cinematic-photo-grade group-hover:scale-105 transition-transform duration-700 ease-out"
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   priority={idx === 0}
                 />
 
-                {/* Film grain / subtle gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1A2C] via-transparent to-black/20 pointer-events-none" />
+                {/* Moody purple directional vignette */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2E2134] via-[#46344E]/35 to-[#2E2134]/30 pointer-events-none" />
+
+                {/* Top Editorial Tag */}
+                <div className="absolute top-4 left-4">
+                  <span className="inline-block px-3 py-1 bg-[#2E2134]/85 backdrop-blur-md border border-[#FAED26]/45 text-[11px] font-bold uppercase tracking-[0.2em] text-[#FAED26]">
+                    {pillar.tag}
+                  </span>
+                </div>
               </div>
 
-              {/* Lower Portion: Dark Navy Typography Card Matching Exact Graphic */}
-              <div className="relative p-6 sm:p-7 flex-1 flex flex-col justify-between bg-[#0B1A2C]">
+              {/* Lower Portion: Editorial Dark Purple Typography */}
+              <div className="relative p-6 sm:p-7 flex-1 flex flex-col justify-between bg-[#2E2134]">
                 <div>
-                  {/* Category Eyebrow */}
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="text-[11px] sm:text-xs font-bold uppercase tracking-widest text-[#D4AF37] group-hover:text-amber-300 transition-colors">
-                      {pillar.tag}
-                    </span>
-                  </div>
-
                   {/* Headline */}
-                  <h3 className="text-xl sm:text-2xl font-black text-white tracking-tight leading-snug mb-3 group-hover:text-green-50 transition-colors">
+                  <h3 className="font-display text-2xl sm:text-[26px] font-bold uppercase text-[#F5F2F5] tracking-wide leading-[1.12] mb-3 group-hover:text-[#FAED26] transition-colors">
                     {pillar.title}
                   </h3>
 
                   {/* Narrative Copy */}
-                  <p className="text-slate-300 text-xs sm:text-sm leading-relaxed font-normal">
+                  <p className="text-[#9D8D8F] text-xs sm:text-sm leading-relaxed font-normal">
                     {pillar.description}
                   </p>
+                </div>
+
+                {/* Signature Reference Accent Line + Terminal Dot */}
+                <div className="mt-6 pt-3 flex items-center gap-2">
+                  <div className="h-[2px] flex-1 bg-gradient-to-r from-[#FAED26] via-[#FAED26]/70 to-[#FAED26]/20" />
+                  <span className="w-2.5 h-2.5 rounded-full border-2 border-[#FAED26] bg-[#2E2134] shadow-[0_0_8px_rgba(250,237,38,0.8)]" />
                 </div>
               </div>
             </motion.div>
@@ -132,4 +135,3 @@ export default function VisionMissionPromiseAnimated() {
     </div>
   );
 }
-

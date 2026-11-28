@@ -17,7 +17,7 @@ type PrimaryMetric = {
   format?: boolean;
   label: string;
   desc: string;
-  progress: number; // 0-100, drives the animated bar
+  progress: number;
   tag: string;
 };
 
@@ -111,7 +111,6 @@ function PrimaryCard({ metric, index, inView }: { metric: PrimaryMetric; index: 
   const display = metric.format ? count.toLocaleString("en-IN") : String(count);
 
   return (
-    // Outer wrapper handles the staggered entrance; inner card handles hover lift
     <div
       className="transition-all duration-700 ease-out"
       style={{
@@ -120,28 +119,31 @@ function PrimaryCard({ metric, index, inView }: { metric: PrimaryMetric; index: 
         transitionDelay: `${index * 110}ms`,
       }}
     >
-      <div className="group relative h-full overflow-hidden rounded-3xl bg-white p-6 border border-green-200/80 hover-border-flow card-premium-shadow">
+      <div className="group relative h-full overflow-hidden rounded-xl bg-[#2E2134] p-6 border border-[#5A5560]/60 hover-border-flow card-premium-shadow">
+        {/* Top yellow rule */}
+        <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-[#FAED26] via-[#FAED26]/40 to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
+
         {/* Oversized faded icon for depth */}
         <Icon
-          className="pointer-events-none absolute -right-5 -bottom-5 h-28 w-28 text-green-500/[0.06] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
+          className="pointer-events-none absolute -right-5 -bottom-5 h-28 w-28 text-[#FAED26]/[0.05] transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"
           strokeWidth={1.5}
         />
 
         <div className="relative flex items-center justify-between">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#48B83D] to-green-600 text-white shadow-lg shadow-green-500/25 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
-            <Icon className="h-6 w-6" />
+          <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-[#FAED26] text-[#2E2134] shadow-[0_4px_14px_rgba(250,237,38,0.28)] transition-transform duration-300 group-hover:scale-110">
+            <Icon className="h-5 w-5" />
           </div>
-          <span className="rounded-full border border-green-200 bg-green-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-green-700">
+          <span className="border border-[#5A5560] bg-[#46344E]/70 px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-[#FAED26] rounded">
             {metric.tag}
           </span>
         </div>
 
         <div className="relative mt-6">
-          <div className="flex items-baseline gap-0.5 text-4xl lg:text-[44px] font-black tracking-tight text-slate-900 tabular-nums leading-none">
+          <div className="font-display flex items-baseline gap-0.5 text-4xl lg:text-[48px] font-bold tracking-tight text-[#F5F2F5] tabular-nums leading-none">
             <span>{display}</span>
-            {metric.suffix && <span className="text-[#48B83D]">{metric.suffix}</span>}
+            {metric.suffix && <span className="text-[#FAED26]">{metric.suffix}</span>}
           </div>
-          <div className="mt-2 text-sm font-bold text-slate-900">{metric.label}</div>
+          <div className="mt-2.5 text-sm font-bold text-[#F5F2F5] tracking-wide">{metric.label}</div>
         </div>
       </div>
     </div>
@@ -152,39 +154,39 @@ export default function AnimatedStatsGrid() {
   const { ref, inView } = useInView<HTMLDivElement>();
 
   return (
-    <section className="py-16 sm:py-20 bg-[#F4FAF6]">
-      <div ref={ref} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[2rem] border border-green-200/70 bg-gradient-to-br from-white via-[#F7FCF8] to-[#ECFDF3] p-6 sm:p-10 lg:p-12 card-premium-shadow">
-          {/* Decorative background: dot grid + soft glow */}
+    <section className="py-12 sm:py-16">
+      <div ref={ref} className="max-w-7xl mx-auto">
+        <div className="relative overflow-hidden rounded-2xl border border-[#5A5560]/60 bg-gradient-to-br from-[#3A2A42] via-[#2E2134] to-[#261A2C] p-6 sm:p-10 lg:p-12 card-premium-shadow">
+          {/* Decorative background: subtle grid + ambient purple/yellow glow */}
           <div
-            className="pointer-events-none absolute inset-0 opacity-[0.35]"
+            className="pointer-events-none absolute inset-0 opacity-[0.18]"
             style={{
-              backgroundImage: "radial-gradient(rgba(72,184,61,0.25) 1px, transparent 1px)",
-              backgroundSize: "22px 22px",
-              maskImage: "linear-gradient(to bottom, black, transparent 70%)",
-              WebkitMaskImage: "linear-gradient(to bottom, black, transparent 70%)",
+              backgroundImage: "radial-gradient(rgba(250,237,38,0.22) 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
+              maskImage: "linear-gradient(to bottom, black, transparent 75%)",
+              WebkitMaskImage: "linear-gradient(to bottom, black, transparent 75%)",
             }}
           />
-          <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-green-300/20 blur-3xl" />
+          <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#FAED26]/10 blur-3xl" />
 
           {/* Header */}
           <div className="relative flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-white px-3 py-1 text-xs font-bold uppercase tracking-wider text-green-700 shadow-xs">
+              <span className="inline-flex items-center gap-2 rounded border border-[#FAED26]/40 bg-[#46344E]/80 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#FAED26]">
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#FAED26] opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#FAED26]" />
                 </span>
                 Speedways At A Glance
               </span>
-              <h2 className="mt-4 text-3xl sm:text-4xl font-black tracking-tight text-slate-900">
+              <h2 className="font-display mt-4 text-3xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-wide text-[#F5F2F5] leading-[1.08]">
                 Enterprise-Grade Mobility Solutions Built for{" "}
-                <span className="bg-gradient-to-r from-[#48B83D] to-emerald-600 bg-clip-text text-transparent">
+                <span className="text-[#FAED26]">
                   Every Industry
                 </span>
               </h2>
             </div>
-            <p className="max-w-md text-sm text-slate-600 leading-relaxed lg:text-right">
+            <p className="max-w-md text-sm text-[#9D8D8F] leading-relaxed lg:text-right">
               One unified contract covers your entire footprint, from headquarters to regional manufacturing clusters.
             </p>
           </div>

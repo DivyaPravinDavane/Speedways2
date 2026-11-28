@@ -1,33 +1,23 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import Image from "next/image";
 import {
-  Radio,
   ShieldCheck,
-  MapPin,
-  Clock,
   PhoneCall,
   CheckCircle2,
-  Navigation,
-  Car,
   AlertTriangle,
   FileCheck,
-  Zap,
-  Gauge,
   Compass,
-  Layers,
-  Wifi,
   Satellite,
 } from "lucide-react";
 
 export default function LiveTelemetrySimulator() {
   const [activeRoute, setActiveRoute] = useState<"airport" | "campus" | "highway">("airport");
   const [speed, setSpeed] = useState(52);
-  const [etaMins, setEtaMins] = useState(12);
+  const [etaMins] = useState(12);
   const [sosActive, setSosActive] = useState(false);
   const [dutySlipSigned, setDutySlipSigned] = useState(false);
-  const [vehiclePos, setVehiclePos] = useState(38); // percentage along track (0 - 100)
+  const [vehiclePos, setVehiclePos] = useState(38);
   const [pathTotalLength, setPathTotalLength] = useState(620);
   const [carCoord, setCarCoord] = useState<{ x: number; y: number; angle: number }>({
     x: 220,
@@ -37,7 +27,6 @@ export default function LiveTelemetrySimulator() {
 
   const pathRef = useRef<SVGPathElement>(null);
 
-  // High-fidelity route profiles with authentic city geography and vector paths
   const routeConfigs = {
     airport: {
       title: "Airport VIP Arrival",
@@ -118,7 +107,6 @@ export default function LiveTelemetrySimulator() {
 
   const current = routeConfigs[activeRoute];
 
-  // Measure path total length on mount or route switch
   useEffect(() => {
     if (pathRef.current) {
       try {
@@ -126,13 +114,12 @@ export default function LiveTelemetrySimulator() {
         if (len > 0) {
           setPathTotalLength(len);
         }
-      } catch (e) {
-        // Fallback for SSR or non-rendered element
+      } catch {
+        // Fallback
       }
     }
   }, [activeRoute]);
 
-  // Compute live vehicle coordinates and heading angle along SVG curve
   useEffect(() => {
     if (pathRef.current) {
       try {
@@ -148,13 +135,12 @@ export default function LiveTelemetrySimulator() {
           y: Math.round(pt.y * 10) / 10,
           angle: Math.round(angle),
         });
-      } catch (e) {
+      } catch {
         // Fallback
       }
     }
   }, [vehiclePos, activeRoute, pathTotalLength]);
 
-  // Subtle speed and position fluctuations simulating real GPS feed
   useEffect(() => {
     const timer = setInterval(() => {
       setSpeed((prev) => {
@@ -166,36 +152,35 @@ export default function LiveTelemetrySimulator() {
     return () => clearInterval(timer);
   }, []);
 
-  // Calculate dash offset for traveled path (green polyline following the car)
   const traveledOffset = pathTotalLength * (1 - vehiclePos / 100);
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden">
-      {/* Top Console Bar in Light Theme */}
-      <div className="bg-gradient-to-r from-slate-100 via-slate-50 to-slate-100 border-b border-slate-200/90 px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+    <div className="bg-[#2E2134] rounded-2xl border border-[#5A5560]/60 shadow-[0_22px_50px_-14px_rgba(18,10,24,0.85)] overflow-hidden">
+      {/* Top Console Bar */}
+      <div className="bg-[#221728] border-b border-[#5A5560]/50 px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="relative flex h-3.5 w-3.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-green-600 shadow-[0_0_8px_rgba(22,163,74,0.6)]"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FAED26] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#FAED26] shadow-[0_0_10px_rgba(250,237,38,0.8)]"></span>
           </div>
           <div>
             <div className="text-xs font-mono font-bold uppercase tracking-wider flex items-center gap-1.5 flex-wrap">
-              <span className="text-green-700">AIS-140 Enterprise Telemetry</span>
-              <span className="text-slate-400">•</span>
-              <span className="text-slate-600 font-medium">Live GPS Ping (4s Latency)</span>
-              <span className="text-slate-400">•</span>
-              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-green-100 text-green-800 border border-green-200">
+              <span className="text-[#FAED26]">AIS-140 Enterprise Telemetry</span>
+              <span className="text-[#5A5560]">•</span>
+              <span className="text-[#9D8D8F] font-medium">Live GPS Ping (4s Latency)</span>
+              <span className="text-[#5A5560]">•</span>
+              <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-[#46344E] text-[#FAED26] border border-[#FAED26]/35">
                 {current.badgeText}
               </span>
             </div>
-            <div className="text-sm font-extrabold text-slate-900 mt-0.5">
+            <div className="text-sm font-extrabold text-[#F5F2F5] mt-0.5">
               {current.title} — 24×7 Command Center Active Dispatch
             </div>
           </div>
         </div>
 
-        {/* Route Selector Tabs in Light Theme */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-white border border-slate-200 shadow-2xs">
+        {/* Route Selector Tabs */}
+        <div className="flex items-center gap-1.5 p-1 rounded-lg bg-[#392A40] border border-[#5A5560]/60">
           <button
             onClick={() => {
               setActiveRoute("airport");
@@ -203,10 +188,10 @@ export default function LiveTelemetrySimulator() {
               setSosActive(false);
               setVehiclePos(38);
             }}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer ${
               activeRoute === "airport"
-                ? "bg-green-600 text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                ? "bg-[#FAED26] text-[#2E2134] shadow-xs"
+                : "text-[#9D8D8F] hover:text-[#F5F2F5] hover:bg-[#46344E]"
             }`}
           >
             Airport VIP
@@ -218,10 +203,10 @@ export default function LiveTelemetrySimulator() {
               setSosActive(false);
               setVehiclePos(42);
             }}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer ${
               activeRoute === "campus"
-                ? "bg-green-600 text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                ? "bg-[#FAED26] text-[#2E2134] shadow-xs"
+                : "text-[#9D8D8F] hover:text-[#F5F2F5] hover:bg-[#46344E]"
             }`}
           >
             Campus ETS
@@ -233,10 +218,10 @@ export default function LiveTelemetrySimulator() {
               setSosActive(false);
               setVehiclePos(35);
             }}
-            className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+            className={`px-3 py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer ${
               activeRoute === "highway"
-                ? "bg-green-600 text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
+                ? "bg-[#FAED26] text-[#2E2134] shadow-xs"
+                : "text-[#9D8D8F] hover:text-[#F5F2F5] hover:bg-[#46344E]"
             }`}
           >
             Intercity
@@ -244,139 +229,115 @@ export default function LiveTelemetrySimulator() {
         </div>
       </div>
 
-      {/* Main Grid: Light Vector Map Illustration & Live Telemetry Dials */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-slate-200">
-        {/* Left: Pure Light Vector GPS Navigation Map Display */}
-        <div className="lg:col-span-7 p-5 sm:p-6 bg-[#F8FAFC] text-slate-800 border-r border-slate-200/90 relative flex flex-col justify-between min-h-[460px] overflow-hidden">
-          {/* Ambient Light Accents */}
-          <div className="absolute top-0 right-0 w-80 h-80 bg-green-100/40 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-emerald-100/30 rounded-full blur-3xl pointer-events-none" />
+      {/* Main Grid: Vector Map Illustration & Live Telemetry Dials */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 border-b border-[#5A5560]/40">
+        {/* Left: Dark Purple Vector GPS Navigation Map Display */}
+        <div className="lg:col-span-7 p-5 sm:p-6 bg-[#261A2C] text-[#F5F2F5] lg:border-r border-[#5A5560]/40 relative flex flex-col justify-between min-h-[460px] overflow-hidden">
+          <div className="absolute top-0 right-0 w-80 h-80 bg-[#FAED26]/5 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#46344E]/40 rounded-full blur-3xl pointer-events-none" />
 
           {/* Top Route Address Badges & Live Status */}
-          <div className="relative z-10 p-3.5 rounded-2xl bg-white border border-slate-200/90 shadow-xs space-y-2">
-            <div className="flex items-center justify-between text-xs border-b border-slate-100 pb-2">
-              <span className="font-mono text-[11px] text-slate-600 flex items-center gap-1.5">
-                <Satellite className="w-3.5 h-3.5 text-green-600 animate-pulse" />
+          <div className="relative z-10 p-3.5 rounded-xl bg-[#392A40] border border-[#5A5560]/60 space-y-2">
+            <div className="flex items-center justify-between text-xs border-b border-[#5A5560]/40 pb-2">
+              <span className="font-mono text-[11px] text-[#9D8D8F] flex items-center gap-1.5">
+                <Satellite className="w-3.5 h-3.5 text-[#FAED26] animate-pulse" />
                 <span>GPS Lock: 14 Satellites</span>
-                <span className="text-slate-300">•</span>
-                <span className="text-green-700 font-bold">{current.gpsCoords}</span>
+                <span className="text-[#5A5560]">•</span>
+                <span className="text-[#FAED26] font-bold">{current.gpsCoords}</span>
               </span>
-              <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded border bg-green-50 border-green-200 text-green-800 flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3 text-green-600" />
+              <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded border bg-[#2E2134] border-[#FAED26]/40 text-[#FAED26] flex items-center gap-1">
+                <ShieldCheck className="w-3 h-3 text-[#FAED26]" />
                 AIS-140 Governed
               </span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0 shadow-[0_0_6px_rgba(16,185,129,0.8)]" />
-                <span className="text-[11px] text-slate-500">Pickup:</span>
-                <span className="font-bold text-slate-900 truncate text-[11px]">{current.from}</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FAED26] shrink-0 shadow-[0_0_6px_rgba(250,237,38,0.8)]" />
+                <span className="text-[11px] text-[#9D8D8F]">Pickup:</span>
+                <span className="font-bold text-[#F5F2F5] truncate text-[11px]">{current.from}</span>
               </div>
-              <div className="flex items-center gap-2 sm:border-l sm:border-slate-200 sm:pl-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-blue-500 shrink-0 shadow-[0_0_6px_rgba(59,130,246,0.8)]" />
-                <span className="text-[11px] text-slate-500">Drop:</span>
-                <span className="font-bold text-slate-900 truncate text-[11px]">{current.to}</span>
+              <div className="flex items-center gap-2 sm:border-l sm:border-[#5A5560] sm:pl-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#9B786F] shrink-0" />
+                <span className="text-[11px] text-[#9D8D8F]">Drop:</span>
+                <span className="font-bold text-[#F5F2F5] truncate text-[11px]">{current.to}</span>
               </div>
             </div>
           </div>
 
-          {/* LIGHT THEME VECTOR CITY MAP & CURVED ROAD GPS CANVAS */}
-          <div className="my-4 relative w-full h-[240px] sm:h-[260px] bg-[#F1F5F9] rounded-2xl border border-slate-200/90 shadow-inner overflow-hidden flex items-center justify-center">
-            {/* GIS City Grid Pattern Background */}
+          {/* DARK PURPLE VECTOR CITY MAP & CURVED ROAD GPS CANVAS */}
+          <div className="my-4 relative w-full h-[240px] sm:h-[260px] bg-[#1E1423] rounded-xl border border-[#5A5560]/60 shadow-inner overflow-hidden flex items-center justify-center">
             <div
-              className="absolute inset-0 opacity-35 pointer-events-none"
+              className="absolute inset-0 opacity-25 pointer-events-none"
               style={{
-                backgroundImage: "radial-gradient(#94A3B8 1px, transparent 1px)",
+                backgroundImage: "radial-gradient(#9D8D8F 1px, transparent 1px)",
                 backgroundSize: "26px 26px",
                 backgroundPosition: "0 0, 13px 13px",
               }}
             />
 
-            {/* Subtle Map Coordinates & Scale Overlay */}
-            <div className="absolute top-2.5 left-3 text-[10px] font-mono pointer-events-none flex items-center gap-2 z-10 text-slate-500">
-              <span className="text-green-700 font-bold">LAT {current.gpsCoords.split(",")[0]}</span>
-              <span className="text-slate-300">|</span>
-              <span className="text-slate-600 font-medium">CORRIDOR 04</span>
+            <div className="absolute top-2.5 left-3 text-[10px] font-mono pointer-events-none flex items-center gap-2 z-10 text-[#9D8D8F]">
+              <span className="text-[#FAED26] font-bold">LAT {current.gpsCoords.split(",")[0]}</span>
+              <span className="text-[#5A5560]">|</span>
+              <span className="text-[#9D8D8F] font-medium">CORRIDOR 04</span>
             </div>
 
-            <div className="absolute top-2.5 right-3 text-[10px] font-mono pointer-events-none flex items-center gap-2 z-10 px-2 py-0.5 rounded-md border bg-white/95 border-slate-200 text-slate-700 shadow-2xs">
-              <Compass className="w-3.5 h-3.5 text-green-600" />
+            <div className="absolute top-2.5 right-3 text-[10px] font-mono pointer-events-none flex items-center gap-2 z-10 px-2 py-0.5 rounded border bg-[#2E2134]/95 border-[#5A5560] text-[#F5F2F5]">
+              <Compass className="w-3.5 h-3.5 text-[#FAED26]" />
               <span className="font-semibold">NORTH 042°</span>
-              <span className="text-slate-300">•</span>
-              <span className="text-slate-500">SCALE 1:25000</span>
+              <span className="text-[#5A5560]">•</span>
+              <span className="text-[#9D8D8F]">SCALE 1:25000</span>
             </div>
 
-            {/* Master Vector Navigation Map SVG in Light Theme */}
             <svg
               viewBox="0 0 640 260"
               className="w-full h-full preserve-3d"
               xmlns="http://www.w3.org/2000/svg"
             >
               <defs>
-                {/* Glowing Green Polyline Gradient */}
-                <linearGradient id="routeTrailGradLight" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#16A34A" stopOpacity="0.85" />
-                  <stop offset="60%" stopColor="#22C55E" stopOpacity="1" />
-                  <stop offset="100%" stopColor="#4ADE80" stopOpacity="1" />
+                <linearGradient id="routeTrailGradDark" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#9B786F" stopOpacity="0.9" />
+                  <stop offset="60%" stopColor="#FAED26" stopOpacity="1" />
+                  <stop offset="100%" stopColor="#FAED26" stopOpacity="1" />
                 </linearGradient>
 
-                {/* Headlight Beam Cone Gradient */}
-                <linearGradient id="headlightBeamLight" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#FACC15" stopOpacity="0.85" />
-                  <stop offset="50%" stopColor="#FEF08A" stopOpacity="0.4" />
-                  <stop offset="100%" stopColor="#FEF08A" stopOpacity="0" />
+                <linearGradient id="headlightBeamDark" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#FAED26" stopOpacity="0.85" />
+                  <stop offset="50%" stopColor="#FAED26" stopOpacity="0.35" />
+                  <stop offset="100%" stopColor="#FAED26" stopOpacity="0" />
                 </linearGradient>
 
-                {/* Road Casing Shadow Filter */}
-                <filter id="roadGlowLight" x="-10%" y="-10%" width="120%" height="120%">
-                  <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#000000" floodOpacity="0.15" />
+                <filter id="roadGlowDark" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#000000" floodOpacity="0.45" />
                 </filter>
 
-                {/* Active Vehicle Pulse Glow */}
-                <filter id="carGlowLight" x="-30%" y="-30%" width="160%" height="160%">
-                  <feDropShadow dx="0" dy="1" stdDeviation="4" floodColor="#15803D" floodOpacity="0.3" />
+                <filter id="carGlowDark" x="-30%" y="-30%" width="160%" height="160%">
+                  <feDropShadow dx="0" dy="1" stdDeviation="4" floodColor="#FAED26" floodOpacity="0.5" />
                 </filter>
               </defs>
 
-              {/* City Waterway / Coastal Bay Contour (Soft Pastel Blue) */}
               <path
                 d={current.waterbody}
-                fill="#E0F2FE"
-                fillOpacity="0.85"
-                stroke="#BAE6FD"
+                fill="#46344E"
+                fillOpacity="0.45"
+                stroke="#5A5560"
                 strokeWidth="1.5"
-                strokeOpacity="0.9"
+                strokeOpacity="0.7"
               />
 
-              {/* City Block Outlines & District Zones */}
-              <g
-                opacity="0.75"
-                stroke="#E2E8F0"
-                strokeWidth="1"
-                fill="#FFFFFF"
-                fillOpacity="0.85"
-              >
+              <g opacity="0.55" stroke="#5A5560" strokeWidth="1" fill="#2E2134" fillOpacity="0.85">
                 <rect x="30" y="25" width="80" height="50" rx="4" />
                 <rect x="130" y="20" width="70" height="40" rx="4" />
                 <rect x="230" y="15" width="110" height="45" rx="4" />
                 <rect x="360" y="20" width="90" height="55" rx="4" />
                 <rect x="470" y="25" width="120" height="45" rx="4" />
-
                 <rect x="70" y="195" width="100" height="45" rx="4" />
                 <rect x="260" y="195" width="90" height="45" rx="4" />
                 <rect x="370" y="195" width="110" height="45" rx="4" />
                 <rect x="500" y="170" width="100" height="60" rx="4" />
               </g>
 
-              {/* Green Park / Recreation Zones */}
-              <g fill="#DCFCE7" fillOpacity="0.75" stroke="#BBF7D0" strokeWidth="1">
-                <rect x="370" y="20" width="90" height="55" rx="4" />
-                <rect x="70" y="195" width="100" height="45" rx="4" />
-              </g>
-
-              {/* Secondary Cross-City Streets (Light Gray Grid) */}
-              <g stroke="#CBD5E1" strokeWidth="2" strokeOpacity="0.6">
+              <g stroke="#5A5560" strokeWidth="1.5" strokeOpacity="0.45">
                 <line x1="0" y1="90" x2="640" y2="90" strokeDasharray="5 5" />
                 <line x1="0" y1="165" x2="640" y2="165" strokeDasharray="5 5" />
                 <line x1="160" y1="0" x2="160" y2="260" strokeDasharray="5 5" />
@@ -384,23 +345,23 @@ export default function LiveTelemetrySimulator() {
                 <line x1="480" y1="0" x2="480" y2="260" strokeDasharray="5 5" />
               </g>
 
-              {/* GEOFENCE SAFETY CORRIDOR BUFFER (Fresh Light Green Ribbon) */}
+              {/* GEOFENCE SAFETY CORRIDOR BUFFER */}
               <path
                 d={current.pathD}
                 fill="none"
-                stroke="#16A34A"
+                stroke="#FAED26"
                 strokeWidth="36"
-                strokeOpacity="0.14"
+                strokeOpacity="0.08"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
               <path
                 d={current.pathD}
                 fill="none"
-                stroke="#16A34A"
+                stroke="#FAED26"
                 strokeWidth="1"
                 strokeDasharray="4 4"
-                strokeOpacity="0.4"
+                strokeOpacity="0.3"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
@@ -409,38 +370,37 @@ export default function LiveTelemetrySimulator() {
               <path
                 d={current.pathD}
                 fill="none"
-                stroke="#CBD5E1"
+                stroke="#5A5560"
                 strokeWidth="18"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                filter="url(#roadGlowLight)"
+                filter="url(#roadGlowDark)"
               />
               <path
                 d={current.pathD}
                 fill="none"
-                stroke="#334155"
+                stroke="#2E2134"
                 strokeWidth="14"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
 
-              {/* Ahead Planned Route Polyline (Dashed Road Surface) */}
               <path
                 ref={pathRef}
                 d={current.pathD}
                 fill="none"
-                stroke="#94A3B8"
+                stroke="#9D8D8F"
                 strokeWidth="2"
                 strokeDasharray="6 6"
                 strokeLinecap="round"
                 strokeLinejoin="round"
               />
 
-              {/* LIVE TRAVELED TELEMETRY BREADCRUMB TRAIL (Vibrant Green Trail) */}
+              {/* LIVE TRAVELED TELEMETRY BREADCRUMB TRAIL */}
               <path
                 d={current.pathD}
                 fill="none"
-                stroke="url(#routeTrailGradLight)"
+                stroke="url(#routeTrailGradDark)"
                 strokeWidth="4.5"
                 strokeDasharray={`${pathTotalLength} ${pathTotalLength}`}
                 strokeDashoffset={traveledOffset}
@@ -449,12 +409,10 @@ export default function LiveTelemetrySimulator() {
                 className="transition-all duration-700 ease-out"
               />
 
-              {/* INTERMEDIATE WAYPOINTS & FLYOVERS */}
               {current.waypoints.map((wp, idx) => (
                 <g key={idx} transform={`translate(${wp.x}, ${wp.y})`}>
-                  <circle r="4" fill="#0284C7" stroke="#FFFFFF" strokeWidth="1.5" />
-                  <circle r="8" fill="none" stroke="#0284C7" strokeWidth="1" opacity="0.4" />
-                  {/* Waypoint Label Pill */}
+                  <circle r="4" fill="#9D8D8F" stroke="#2E2134" strokeWidth="1.5" />
+                  <circle r="8" fill="none" stroke="#FAED26" strokeWidth="1" opacity="0.4" />
                   <g transform="translate(0, -12)">
                     <rect
                       x="-45"
@@ -462,16 +420,15 @@ export default function LiveTelemetrySimulator() {
                       width="90"
                       height="14"
                       rx="3"
-                      fill="#FFFFFF"
-                      fillOpacity="0.98"
-                      stroke="#CBD5E1"
+                      fill="#2E2134"
+                      fillOpacity="0.95"
+                      stroke="#5A5560"
                       strokeWidth="1"
-                      filter="url(#roadGlowLight)"
                     />
                     <text
                       x="0"
                       y="-2"
-                      fill="#0F172A"
+                      fill="#F5F2F5"
                       fontSize="7.5"
                       fontFamily="sans-serif"
                       fontWeight="bold"
@@ -483,11 +440,10 @@ export default function LiveTelemetrySimulator() {
                 </g>
               ))}
 
-              {/* ORIGIN BEACON (Start Location) */}
+              {/* ORIGIN BEACON */}
               <g transform="translate(48, 195)">
-                <circle r="14" fill="#16A34A" fillOpacity="0.2" className="animate-ping" />
-                <circle r="7" fill="#16A34A" stroke="#FFFFFF" strokeWidth="2.5" />
-                {/* Origin Label Tag */}
+                <circle r="14" fill="#FAED26" fillOpacity="0.2" className="animate-ping" />
+                <circle r="7" fill="#FAED26" stroke="#2E2134" strokeWidth="2.5" />
                 <g transform="translate(0, 20)">
                   <rect
                     x="-45"
@@ -495,15 +451,14 @@ export default function LiveTelemetrySimulator() {
                     width="90"
                     height="16"
                     rx="4"
-                    fill="#FFFFFF"
-                    stroke="#16A34A"
+                    fill="#2E2134"
+                    stroke="#FAED26"
                     strokeWidth="1.2"
-                    filter="url(#roadGlowLight)"
                   />
                   <text
                     x="0"
                     y="2"
-                    fill="#15803D"
+                    fill="#FAED26"
                     fontSize="8"
                     fontFamily="sans-serif"
                     fontWeight="bold"
@@ -514,11 +469,10 @@ export default function LiveTelemetrySimulator() {
                 </g>
               </g>
 
-              {/* DESTINATION BEACON (Drop Location) */}
+              {/* DESTINATION BEACON */}
               <g transform="translate(580, 85)">
-                <circle r="14" fill="#2563EB" fillOpacity="0.2" className="animate-ping" />
-                <circle r="7" fill="#2563EB" stroke="#FFFFFF" strokeWidth="2.5" />
-                {/* Destination Label Tag */}
+                <circle r="14" fill="#9B786F" fillOpacity="0.25" className="animate-ping" />
+                <circle r="7" fill="#9B786F" stroke="#F5F2F5" strokeWidth="2" />
                 <g transform="translate(0, 20)">
                   <rect
                     x="-50"
@@ -526,15 +480,14 @@ export default function LiveTelemetrySimulator() {
                     width="100"
                     height="16"
                     rx="4"
-                    fill="#FFFFFF"
-                    stroke="#2563EB"
+                    fill="#2E2134"
+                    stroke="#9B786F"
                     strokeWidth="1.2"
-                    filter="url(#roadGlowLight)"
                   />
                   <text
                     x="0"
                     y="2"
-                    fill="#1D4ED8"
+                    fill="#F5F2F5"
                     fontSize="8"
                     fontFamily="sans-serif"
                     fontWeight="bold"
@@ -545,62 +498,53 @@ export default function LiveTelemetrySimulator() {
                 </g>
               </g>
 
-              {/* DYNAMIC MOVING VEHICLE MARKER ALONG CURVED PATH */}
+              {/* DYNAMIC MOVING VEHICLE MARKER */}
               <g
                 transform={`translate(${carCoord.x}, ${carCoord.y})`}
                 className="transition-transform duration-700 ease-out"
               >
-                {/* SOS Emergency Alarm Radar Waves */}
                 {sosActive && (
                   <g>
-                    <circle r="28" fill="#EF4444" fillOpacity="0.3" className="animate-ping" />
+                    <circle r="28" fill="#9B786F" fillOpacity="0.4" className="animate-ping" />
                     <circle
                       r="44"
-                      fill="#DC2626"
-                      fillOpacity="0.2"
+                      fill="#FAED26"
+                      fillOpacity="0.25"
                       className="animate-ping"
                       style={{ animationDuration: "1.2s" }}
                     />
                   </g>
                 )}
 
-                {/* Normal Telemetry Pulse Radar */}
                 {!sosActive && (
                   <circle
                     r="16"
-                    fill="#16A34A"
-                    fillOpacity="0.25"
+                    fill="#FAED26"
+                    fillOpacity="0.22"
                     className="animate-ping"
                     style={{ animationDuration: "2s" }}
                   />
                 )}
 
-                {/* Vehicle Orientation Group (Rotated along tangent angle) */}
                 <g transform={`rotate(${carCoord.angle})`}>
-                  {/* Projected Headlight Beams */}
-                  <polygon points="12,-4 42,-14 42,14 12,4" fill="url(#headlightBeamLight)" />
-
-                  {/* Vehicle Body Representation (Chassis & Cabin) */}
+                  <polygon points="12,-4 42,-14 42,14 12,4" fill="url(#headlightBeamDark)" />
                   <rect
                     x="-12"
                     y="-7"
                     width="24"
                     height="14"
                     rx="4"
-                    fill={sosActive ? "#DC2626" : "#16A34A"}
-                    stroke="#FFFFFF"
+                    fill={sosActive ? "#9B786F" : "#FAED26"}
+                    stroke="#2E2134"
                     strokeWidth="1.8"
-                    filter="url(#carGlowLight)"
+                    filter="url(#carGlowDark)"
                   />
-                  {/* Windshield & Rear Glass */}
-                  <rect x="-4" y="-5" width="8" height="10" rx="2" fill="#0F172A" opacity="0.85" />
-                  <rect x="7" y="-4" width="2" height="8" rx="1" fill="#FEF08A" />
-                  {/* Tail Lights */}
-                  <rect x="-12" y="-5" width="1.5" height="3" fill="#EF4444" />
-                  <rect x="-12" y="2" width="1.5" height="3" fill="#EF4444" />
+                  <rect x="-4" y="-5" width="8" height="10" rx="2" fill="#2E2134" opacity="0.9" />
+                  <rect x="7" y="-4" width="2" height="8" rx="1" fill="#F5F2F5" />
+                  <rect x="-12" y="-5" width="1.5" height="3" fill="#9B786F" />
+                  <rect x="-12" y="2" width="1.5" height="3" fill="#9B786F" />
                 </g>
 
-                {/* Floating Live Telemetry Speed & Status HUD Tag */}
                 <g transform="translate(0, -22)" className="pointer-events-none">
                   <rect
                     x="-34"
@@ -608,15 +552,15 @@ export default function LiveTelemetrySimulator() {
                     width="68"
                     height="17"
                     rx="4"
-                    fill={sosActive ? "#DC2626" : "#FFFFFF"}
-                    stroke={sosActive ? "#B91C1C" : "#16A34A"}
+                    fill={sosActive ? "#9B786F" : "#2E2134"}
+                    stroke="#FAED26"
                     strokeWidth="1.5"
-                    filter="url(#carGlowLight)"
+                    filter="url(#carGlowDark)"
                   />
                   <text
                     x="0"
                     y="-1"
-                    fill={sosActive ? "#FFFFFF" : "#0F172A"}
+                    fill={sosActive ? "#2E2134" : "#FAED26"}
                     fontSize="9"
                     fontFamily="monospace"
                     fontWeight="bold"
@@ -624,99 +568,95 @@ export default function LiveTelemetrySimulator() {
                   >
                     🚗 {speed} km/h
                   </text>
-                  {/* Downward pointer triangle */}
-                  <polygon
-                    points="-3,4 3,4 0,7"
-                    fill={sosActive ? "#DC2626" : "#16A34A"}
-                  />
+                  <polygon points="-3,4 3,4 0,7" fill="#FAED26" />
                 </g>
               </g>
             </svg>
 
             {/* Bottom In-Map Status Bar Overlay */}
             <div className="absolute bottom-2 inset-x-3 flex items-center justify-between pointer-events-none z-10 text-[10px] font-mono">
-              <div className="bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-md border border-slate-200 text-slate-700 flex items-center gap-1.5 shadow-2xs">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                <span className="font-bold text-slate-900">{current.highwayName}</span>
-                <span className="text-slate-300">•</span>
-                <span className="text-slate-500">Limit: {current.speedLimit}</span>
+              <div className="bg-[#2E2134]/95 backdrop-blur-md px-2.5 py-1 rounded border border-[#5A5560] text-[#9D8D8F] flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-[#FAED26] animate-pulse" />
+                <span className="font-bold text-[#F5F2F5]">{current.highwayName}</span>
+                <span className="text-[#5A5560]">•</span>
+                <span className="text-[#9D8D8F]">Limit: {current.speedLimit}</span>
               </div>
 
-              <div className="bg-green-50/95 backdrop-blur-md px-2.5 py-1 rounded-md border border-green-200 text-green-800 font-bold flex items-center gap-1 shadow-2xs">
-                <CheckCircle2 className="w-3 h-3 text-emerald-500" />
+              <div className="bg-[#46344E]/95 backdrop-blur-md px-2.5 py-1 rounded border border-[#FAED26]/40 text-[#FAED26] font-bold flex items-center gap-1">
+                <CheckCircle2 className="w-3 h-3 text-[#FAED26]" />
                 <span>Geofence Corridor Active (0m Deviation)</span>
               </div>
             </div>
           </div>
 
-          {/* SOS Alert Notification Banner when Triggered */}
+          {/* SOS Alert Notification Banner */}
           {sosActive && (
-            <div className="mb-3 p-3 rounded-xl bg-red-100 border border-red-300 text-red-900 text-xs flex items-center justify-between gap-2 animate-pulse shadow-sm">
+            <div className="mb-3 p-3 rounded-xl bg-[#9B786F]/25 border border-[#FAED26] text-[#F5F2F5] text-xs flex items-center justify-between gap-2 animate-pulse shadow-sm">
               <div className="flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
+                <AlertTriangle className="w-4 h-4 text-[#FAED26] shrink-0" />
                 <span className="font-bold">
                   EMERGENCY SOS BROADCAST: Central Command Center Alerted. Police &amp; Standby Buffer Dispatched!
                 </span>
               </div>
-              <span className="text-[10px] font-mono bg-red-700 px-2 py-0.5 rounded text-white font-bold">
+              <span className="text-[10px] font-mono bg-[#FAED26] px-2 py-0.5 rounded text-[#2E2134] font-bold">
                 PRIORITY 1
               </span>
             </div>
           )}
 
           {/* Action Simulation Buttons */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-200 z-10">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#5A5560]/40 z-10">
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setSosActive(!sosActive)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                   sosActive
-                    ? "bg-red-600 text-white shadow-md animate-pulse"
-                    : "bg-white hover:bg-red-50 text-slate-700 border border-slate-200 hover:border-red-300"
+                    ? "bg-[#9B786F] text-[#2E2134] shadow-md animate-pulse"
+                    : "bg-[#392A40] hover:bg-[#46344E] text-[#F5F2F5] border border-[#5A5560] hover:border-[#FAED26]"
                 }`}
               >
-                <AlertTriangle className="w-3.5 h-3.5 text-red-500" />
+                <AlertTriangle className="w-3.5 h-3.5 text-[#FAED26]" />
                 {sosActive ? "SOS Active! Command Tracking" : "Test SOS Alarm"}
               </button>
 
               <button
                 onClick={() => setDutySlipSigned(!dutySlipSigned)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
                   dutySlipSigned
-                    ? "bg-green-600 text-white shadow-sm"
-                    : "bg-white hover:bg-green-50 text-slate-700 border border-slate-200 hover:border-green-300"
+                    ? "bg-[#FAED26] text-[#2E2134] shadow-sm"
+                    : "bg-[#392A40] hover:bg-[#46344E] text-[#F5F2F5] border border-[#5A5560] hover:border-[#FAED26]"
                 }`}
               >
-                <FileCheck className="w-3.5 h-3.5 text-green-600" />
+                <FileCheck className={`w-3.5 h-3.5 ${dutySlipSigned ? "text-[#2E2134]" : "text-[#FAED26]"}`} />
                 {dutySlipSigned ? "Duty Slip Signed (OTP #8492) ✓" : "Digital Sign Duty Slip"}
               </button>
             </div>
 
-            <span className="text-[11px] font-mono font-semibold text-slate-500">
-              Trip ID: <strong className="text-slate-900">SPW-2026-9810</strong>
+            <span className="text-[11px] font-mono font-semibold text-[#9D8D8F]">
+              Trip ID: <strong className="text-[#FAED26]">SPW-2026-9810</strong>
             </span>
           </div>
         </div>
 
         {/* Right: Driver Profile, Telemetry Dials & Digital Badges */}
-        <div className="lg:col-span-5 p-6 bg-white flex flex-col justify-between space-y-6">
+        <div className="lg:col-span-5 p-6 bg-[#2E2134] flex flex-col justify-between space-y-6">
           {/* Driver Card */}
-          <div className="p-4 rounded-2xl bg-[#F0FDF4] border border-[#DCFCE7] flex items-center justify-between shadow-2xs">
+          <div className="p-4 rounded-xl bg-[#392A40] border border-[#FAED26]/30 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-600 text-white font-bold text-lg flex items-center justify-center shadow-xs">
+              <div className="w-12 h-12 rounded-xl bg-[#FAED26] text-[#2E2134] font-bold text-lg flex items-center justify-center shadow-xs">
                 {current.driver.charAt(0)}
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-sm font-bold text-slate-900">
+                  <span className="text-sm font-bold text-[#F5F2F5]">
                     {current.driver}
                   </span>
-                  <span className="text-[10px] font-bold text-green-700 bg-white px-1.5 py-0.5 rounded border border-green-200">
+                  <span className="text-[10px] font-bold text-[#2E2134] bg-[#FAED26] px-1.5 py-0.5 rounded">
                     4.98 ★
                   </span>
                 </div>
-                <div className="text-xs text-green-800 font-semibold flex items-center gap-1 mt-0.5">
-                  <ShieldCheck className="w-3.5 h-3.5 text-green-600" />
+                <div className="text-xs text-[#9D8D8F] font-semibold flex items-center gap-1 mt-0.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#FAED26]" />
                   <span>{current.badge}</span>
                 </div>
               </div>
@@ -724,7 +664,7 @@ export default function LiveTelemetrySimulator() {
 
             <a
               href="tel:9820630817"
-              className="p-2.5 rounded-xl bg-white border border-green-200 text-green-700 hover:bg-green-100 transition-colors shadow-2xs"
+              className="p-2.5 rounded-lg bg-[#46344E] border border-[#FAED26]/40 text-[#FAED26] hover:bg-[#FAED26] hover:text-[#2E2134] transition-colors"
               title="Call Chauffeur"
             >
               <PhoneCall className="w-4 h-4" />
@@ -733,75 +673,75 @@ export default function LiveTelemetrySimulator() {
 
           {/* Vehicle & Verification Metrics Grid */}
           <div className="grid grid-cols-2 gap-3 text-xs">
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">
+            <div className="p-3 rounded-xl bg-[#392A40] border border-[#5A5560]/50">
+              <span className="text-[10px] uppercase font-bold text-[#9D8D8F] block">
                 Vehicle Allocated
               </span>
-              <span className="font-bold text-slate-900 block mt-0.5 truncate">
+              <span className="font-bold text-[#F5F2F5] block mt-0.5 truncate">
                 {current.car}
               </span>
-              <span className="text-[10px] font-mono text-slate-500">
+              <span className="text-[10px] font-mono text-[#9D8D8F]">
                 {current.regNo}
               </span>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">
+            <div className="p-3 rounded-xl bg-[#392A40] border border-[#5A5560]/50">
+              <span className="text-[10px] uppercase font-bold text-[#9D8D8F] block">
                 Boarding OTP
               </span>
-              <span className="text-base font-extrabold font-mono text-green-600 block mt-0.5">
+              <span className="text-base font-extrabold font-mono text-[#FAED26] block mt-0.5">
                 {current.otp}
               </span>
-              <span className="text-[10px] text-green-700 font-semibold">
+              <span className="text-[10px] text-[#9D8D8F] font-semibold">
                 OTP Verified ✓
               </span>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">
+            <div className="p-3 rounded-xl bg-[#392A40] border border-[#5A5560]/50">
+              <span className="text-[10px] uppercase font-bold text-[#9D8D8F] block">
                 Live Speed
               </span>
-              <span className="text-base font-extrabold text-slate-900 block mt-0.5">
-                {speed} <span className="text-xs font-normal text-slate-500">km/h</span>
+              <span className="text-base font-extrabold text-[#F5F2F5] block mt-0.5">
+                {speed} <span className="text-xs font-normal text-[#9D8D8F]">km/h</span>
               </span>
-              <span className="text-[10px] text-emerald-600 font-semibold">Speed Governor OK</span>
+              <span className="text-[10px] text-[#FAED26] font-semibold">Speed Governor OK</span>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <span className="text-[10px] uppercase font-bold text-slate-400 block">
+            <div className="p-3 rounded-xl bg-[#392A40] border border-[#5A5560]/50">
+              <span className="text-[10px] uppercase font-bold text-[#9D8D8F] block">
                 Estimated Arrival (ETA)
               </span>
-              <span className="text-base font-extrabold text-green-600 block mt-0.5">
+              <span className="text-base font-extrabold text-[#FAED26] block mt-0.5">
                 {etaMins} mins
               </span>
-              <span className="text-[10px] text-slate-500">· {current.distance} remaining</span>
+              <span className="text-[10px] text-[#9D8D8F]">· {current.distance} remaining</span>
             </div>
           </div>
 
           {/* In-Cabin Comfort & Compliance Checklist */}
-          <div className="pt-2 border-t border-slate-100 space-y-2 text-xs text-slate-600">
+          <div className="pt-2 border-t border-[#5A5560]/40 space-y-2 text-xs text-[#9D8D8F]">
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-green-600" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#FAED26]" />
                 Air Conditioning Set
               </span>
-              <span className="font-bold text-slate-800">{current.temp}</span>
+              <span className="font-bold text-[#F5F2F5]">{current.temp}</span>
             </div>
 
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-green-600" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#FAED26]" />
                 Pre-Trip Sanitation &amp; Vacuum
               </span>
-              <span className="font-semibold text-green-700">Audit Passed</span>
+              <span className="font-semibold text-[#FAED26]">Audit Passed</span>
             </div>
 
             <div className="flex items-center justify-between">
               <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-green-600" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#FAED26]" />
                 24×7 Command Centre Tracking
               </span>
-              <span className="font-semibold text-green-700">Active Oversight</span>
+              <span className="font-semibold text-[#FAED26]">Active Oversight</span>
             </div>
           </div>
         </div>

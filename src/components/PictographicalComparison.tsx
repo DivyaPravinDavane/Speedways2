@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Check, X, Shield, Clock, FileText, Radio, Headphones, Award } from "lucide-react";
+import { Check, X, Shield, Clock, FileText, Radio, Award } from "lucide-react";
 
 export default function PictographicalComparison() {
   const comparisonItems = [
@@ -38,54 +38,56 @@ export default function PictographicalComparison() {
   ];
 
   return (
-    <div className="bg-white rounded-3xl border border-slate-200/90 shadow-xl overflow-hidden">
-      <div className="p-6 sm:p-8 bg-slate-50 border-b border-slate-200 text-center max-w-2xl mx-auto">
-        <span className="text-xs font-bold uppercase tracking-wider text-green-700 bg-green-100 px-3 py-1 rounded-full">
-          The Enterprise Advantage
-        </span>
-        <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">
-          Traditional Taxi Desks vs. Speedways Platform
-        </h3>
-        <p className="text-xs sm:text-sm text-slate-500 mt-1">
-          Why procurement heads and admin managers migrate to our unified corporate governance.
-        </p>
+    <div className="bg-[#2E2134] rounded-2xl border border-[#5A5560]/60 shadow-[0_20px_50px_-14px_rgba(18,10,24,0.85)] overflow-hidden">
+      <div className="p-6 sm:p-8 bg-[#261A2C] border-b border-[#5A5560]/60 text-center">
+        <div className="max-w-2xl mx-auto">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#2E2134] bg-[#FAED26] px-3 py-1 rounded">
+            The Enterprise Advantage
+          </span>
+          <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase text-[#F5F2F5] mt-3 tracking-wide">
+            Traditional Taxi Desks vs. Speedways Platform
+          </h3>
+          <p className="text-xs sm:text-sm text-[#9D8D8F] mt-1">
+            Why procurement heads and admin managers migrate to our unified corporate governance.
+          </p>
+        </div>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-slate-200 bg-white">
-              <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-slate-400 w-1/4">
+            <tr className="border-b border-[#5A5560]/60 bg-[#2E2134]">
+              <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#9D8D8F] w-1/4">
                 Operational Factor
               </th>
-              <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-red-600 bg-red-50/50 w-3/8">
+              <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#9B786F] bg-[#392A40]/70 w-3/8">
                 ✕ Traditional Local Rental Desks
               </th>
-              <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-green-700 bg-green-50/70 w-3/8">
+              <th className="py-4 px-6 text-xs font-bold uppercase tracking-wider text-[#FAED26] bg-[#46344E]/70 w-3/8">
                 ✓ Speedways Enterprise Platform
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-[#5A5560]/40">
             {comparisonItems.map((item, idx) => {
               const IconComp = item.icon;
               return (
-                <tr key={idx} className="hover:bg-slate-50/60 transition-colors">
-                  <td className="py-4 px-6 font-bold text-slate-900 flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-                      <IconComp className="w-4 h-4 text-green-600" />
+                <tr key={idx} className="hover:bg-[#392A40]/50 transition-colors">
+                  <td className="py-4 px-6 font-bold text-[#F5F2F5] flex items-center gap-2.5">
+                    <div className="w-8 h-8 rounded-lg bg-[#46344E] border border-[#5A5560] flex items-center justify-center shrink-0">
+                      <IconComp className="w-4 h-4 text-[#FAED26]" />
                     </div>
                     <span>{item.metric}</span>
                   </td>
-                  <td className="py-4 px-6 text-xs text-slate-500 bg-red-50/20">
+                  <td className="py-4 px-6 text-xs text-[#9D8D8F] bg-[#392A40]/30">
                     <div className="flex items-start gap-2">
-                      <X className="w-4 h-4 text-red-500 shrink-0 mt-0.5" />
+                      <X className="w-4 h-4 text-[#9B786F] shrink-0 mt-0.5" />
                       <span>{item.traditional}</span>
                     </div>
                   </td>
-                  <td className="py-4 px-6 text-xs font-medium text-slate-800 bg-green-50/30">
+                  <td className="py-4 px-6 text-xs font-medium text-[#F5F2F5] bg-[#46344E]/40">
                     <div className="flex items-start gap-2">
-                      <Check className="w-4 h-4 text-green-600 shrink-0 mt-0.5" />
+                      <Check className="w-4 h-4 text-[#FAED26] shrink-0 mt-0.5" />
                       <span>{item.speedways}</span>
                     </div>
                   </td>

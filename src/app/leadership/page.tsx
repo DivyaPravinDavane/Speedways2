@@ -2,7 +2,7 @@ import React from "react";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import LeadershipSection from "@/components/LeadershipSection";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Award } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 
 export const metadata = {
   title: "Executive Leadership Team | Speedways Fleet & Travel Management",
@@ -12,8 +12,8 @@ export const metadata = {
 
 export default function LeadershipPage() {
   return (
-    <div className="bg-[#F4FAF6] min-h-screen">
-      <div className="bg-slate-50 border-b border-slate-200/80">
+    <div className="bg-[#46344E] min-h-screen text-[#F5F2F5]">
+      <div className="bg-[#2E2134] border-b border-[#5A5560]/60">
         <Breadcrumbs
           items={[
             { label: "Company", href: "/about-us" },
@@ -25,17 +25,17 @@ export default function LeadershipPage() {
       <LeadershipSection />
 
       {/* Corporate Governance Link */}
-      <section className="py-12 bg-white border-t border-slate-200/80">
+      <section className="py-14 bg-[#2E2134] border-t border-[#FAED26]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center shrink-0">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-xl bg-[#FAED26] text-[#2E2134] flex items-center justify-center shrink-0 shadow-[0_6px_20px_rgba(250,237,38,0.28)]">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div>
-              <h4 className="text-base font-bold text-slate-900">
-                Explore About Us & Governance Framework
+              <h4 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide text-[#F5F2F5]">
+                Explore About Us &amp; Governance Framework
               </h4>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs sm:text-sm text-[#9D8D8F] mt-0.5">
                 Discover our multi-tier account escalation matrix, SLA governance, and nationwide footprint.
               </p>
             </div>
@@ -43,10 +43,10 @@ export default function LeadershipPage() {
 
           <Link
             href="/about-us"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold uppercase tracking-wider transition-all"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-[#FAED26] hover:bg-[#f5e50f] text-[#2E2134] text-xs font-bold uppercase tracking-wider transition-all shadow-[0_6px_20px_rgba(250,237,38,0.28)] shrink-0"
           >
             <span>View Full About Us Page</span>
-            <ArrowRight className="w-4 h-4 text-green-400" />
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>

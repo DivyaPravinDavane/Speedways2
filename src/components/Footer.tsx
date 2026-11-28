@@ -25,7 +25,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-slate-50 border-t border-slate-200 text-slate-600">
+    <footer className="bg-[#261A2C] border-t border-[#FAED26]/30 text-[#9D8D8F]">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
@@ -40,240 +40,142 @@ export default function Footer() {
               <img
                 src="/images/speedways-wordmark.png"
                 alt="SPEEDWAYS Fleet & Travel Management"
-                className="h-6 sm:h-7 w-auto object-contain transition-transform duration-300 group-hover:scale-102"
+                className="h-6 sm:h-7 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-102"
               />
-              <span className="text-[10px] tracking-wider font-semibold uppercase text-slate-500 block">
-                Fleet & Travel Management Pvt. Ltd.
+              <span className="text-[10px] tracking-wider font-semibold uppercase text-[#9D8D8F] block">
+                Fleet &amp; Travel Management Pvt. Ltd.
               </span>
             </Link>
 
-            <div className="text-sm text-slate-600 max-w-sm leading-relaxed space-y-1.5">
-              <p className="font-bold text-slate-900">
+            <div className="text-sm text-[#9D8D8F] max-w-sm leading-relaxed space-y-1.5">
+              <p className="font-bold text-[#F5F2F5]">
                 Speedways. Advancing Enterprise Mobility.
               </p>
-              <p className="text-xs text-green-700 font-extrabold uppercase tracking-wide">
+              <p className="text-xs text-[#FAED26] font-extrabold uppercase tracking-wide">
                 &ldquo;YOUR JOURNEY STARTS HERE…&rdquo;
               </p>
             </div>
-
           </div>
 
           {/* Col 1: Mobility Solutions */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#F5F2F5] border-b border-[#FAED26]/30 pb-1.5 inline-block">
               Mobility Services
             </h4>
             <ul className="space-y-2 text-sm">
-              <li>
-                <Link
-                  href="/#services"
-                  onClick={(e) => handleNavClick(e, "#services")}
-                  className="hover:text-green-600 transition-colors"
-                >
-                  Corporate Car Rental
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#services"
-                  onClick={(e) => handleNavClick(e, "#services")}
-                  className="hover:text-green-600 transition-colors"
-                >
-                  Airport Transfers
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#services"
-                  onClick={(e) => handleNavClick(e, "#services")}
-                  className="hover:text-green-600 transition-colors"
-                >
-                  Employee Transport (ETS)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#services"
-                  onClick={(e) => handleNavClick(e, "#services")}
-                  className="hover:text-green-600 transition-colors"
-                >
-                  Monthly &amp; Long-Term Leasing
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#services"
-                  onClick={(e) => handleNavClick(e, "#services")}
-                  className="hover:text-green-600 transition-colors"
-                >
-                  VIP &amp; CXO Movement
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#services"
-                  onClick={(e) => handleNavClick(e, "#services")}
-                  className="hover:text-green-600 transition-colors"
-                >
-                  MICE &amp; Event Transportation
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#services"
-                  onClick={(e) => handleNavClick(e, "#services")}
-                  className="hover:text-green-600 transition-colors"
-                >
-                  Intercity &amp; Outstation
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#services"
-                  onClick={(e) => handleNavClick(e, "#services")}
-                  className="hover:text-green-600 transition-colors"
-                >
-                  EV Mobility Solutions
-                </Link>
-              </li>
+              {[
+                "Corporate Car Rental",
+                "Airport Transfers",
+                "Employee Transport (ETS)",
+                "Monthly & Long-Term Leasing",
+                "VIP & CXO Movement",
+                "MICE & Event Transportation",
+                "Intercity & Outstation",
+                "EV Mobility Solutions",
+              ].map((label) => (
+                <li key={label}>
+                  <Link
+                    href="/#services"
+                    onClick={(e) => handleNavClick(e, "#services")}
+                    className="hover:text-[#FAED26] transition-colors"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Col 2: Vehicle Segments */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#F5F2F5] border-b border-[#FAED26]/30 pb-1.5 inline-block">
               Vehicle Segments
             </h4>
             <ul className="space-y-2 text-sm">
-              <li>
-                <Link
-                  href="/#fleet"
-                  onClick={(e) => handleNavClick(e, "#fleet")}
-                  className="hover:text-green-600 transition-colors"
-                >
-                  Economy &amp; Executive Sedans
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#fleet"
-                  onClick={(e) => handleNavClick(e, "#fleet")}
-                  className="hover:text-green-600 transition-colors"
-                >
-                  MUVs &amp; Innova Crysta / Hycross
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#fleet"
-                  onClick={(e) => handleNavClick(e, "#fleet")}
-                  className="hover:text-green-600 transition-colors"
-                >
-                  Luxury &amp; Premium Cars (CXO)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#fleet"
-                  onClick={(e) => handleNavClick(e, "#fleet")}
-                  className="hover:text-green-600 transition-colors"
-                >
-                  Electric Vehicle Fleet (EVs)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#fleet"
-                  onClick={(e) => handleNavClick(e, "#fleet")}
-                  className="hover:text-green-600 transition-colors"
-                >
-                  Tempo Travellers (12–26 Seater)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#fleet"
-                  onClick={(e) => handleNavClick(e, "#fleet")}
-                  className="hover:text-green-600 transition-colors"
-                >
-                  Mini Buses &amp; Staff Buses (24–36 Seater)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#fleet"
-                  onClick={(e) => handleNavClick(e, "#fleet")}
-                  className="hover:text-green-600 transition-colors"
-                >
-                  Luxury Large Coaches (40+ Seater)
-                </Link>
-              </li>
+              {[
+                "Economy & Executive Sedans",
+                "MUVs & Innova Crysta / Hycross",
+                "Luxury & Premium Cars (CXO)",
+                "Electric Vehicle Fleet (EVs)",
+                "Tempo Travellers (12–26 Seater)",
+                "Mini Buses & Staff Buses (24–36 Seater)",
+                "Luxury Large Coaches (40+ Seater)",
+              ].map((label) => (
+                <li key={label}>
+                  <Link
+                    href="/#fleet"
+                    onClick={(e) => handleNavClick(e, "#fleet")}
+                    className="hover:text-[#FAED26] transition-colors"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Col 3: Corporate Office & Direct Branches */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#F5F2F5] border-b border-[#FAED26]/30 pb-1.5 inline-block">
               Corporate Office &amp; Hubs
             </h4>
-            <div className="text-xs space-y-2 text-slate-600">
+            <div className="text-xs space-y-2 text-[#9D8D8F]">
               <div className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 text-green-600 shrink-0 mt-0.5" />
+                <MapPin className="w-4 h-4 text-[#FAED26] shrink-0 mt-0.5" />
                 <div>
-                  <strong className="text-slate-900 block">Head Office:</strong>
+                  <strong className="text-[#F5F2F5] block">Head Office:</strong>
                   Wing D 301, Neelkanth Business Park, Nathani Road, Vidyavihar West, Mumbai 400 086
                 </div>
               </div>
 
               <div className="pt-1.5">
-                <strong className="text-slate-900 block text-xs">Bengaluru Branch:</strong>
-                <p className="text-slate-500 mt-0.5">
+                <strong className="text-[#F5F2F5] block text-xs">Bengaluru Branch:</strong>
+                <p className="text-[#9D8D8F] mt-0.5">
                   Serenity, 1176/A, HBR 1st Stage, 4th Block, Bengaluru - 560043
                 </p>
               </div>
 
               <div className="pt-1.5">
-                <strong className="text-slate-900 block text-xs">6 Direct Metro Branches:</strong>
-                <p className="text-slate-500 mt-0.5">
+                <strong className="text-[#F5F2F5] block text-xs">6 Direct Metro Branches:</strong>
+                <p className="text-[#9D8D8F] mt-0.5">
                   Mumbai (HO) • Bengaluru • Hyderabad • Chennai • Delhi NCR • Pune
                 </p>
               </div>
-
             </div>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 pt-6 border-t border-slate-200 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <div className="mt-12 pt-6 border-t border-[#5A5560]/40 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#9D8D8F]">
           <div>
             © {new Date().getFullYear()} Speedways Fleet &amp; Travel Management Pvt. Ltd. All rights reserved.
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center gap-6">
             <Link
               href="/contact"
-              className="hover:text-green-600 transition-colors"
+              className="hover:text-[#FAED26] transition-colors"
             >
               Contact for More Details
             </Link>
             <Link
               href="/#about"
               onClick={(e) => handleNavClick(e, "#about")}
-              className="hover:text-green-600 transition-colors"
+              className="hover:text-[#FAED26] transition-colors"
             >
               Vision &amp; Mission
             </Link>
             <Link
               href="/#safety"
               onClick={(e) => handleNavClick(e, "#safety")}
-              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-green-50 border border-green-200 text-green-700 font-bold hover:bg-green-100 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#46344E] border border-[#FAED26]/40 text-[#FAED26] font-bold hover:bg-[#FAED26] hover:text-[#2E2134] transition-colors"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-green-600" />
+              <ShieldCheck className="w-3.5 h-3.5" />
               <span>ISO Certified Safety &amp; 100% Compliance</span>
             </Link>
             <Link
               href="/#enquiry"
               onClick={(e) => handleNavClick(e, "#enquiry")}
-              className="hover:text-green-600 transition-colors"
+              className="hover:text-[#FAED26] transition-colors"
             >
               Enquiry Desk
             </Link>

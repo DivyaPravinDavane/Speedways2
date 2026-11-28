@@ -4,107 +4,38 @@
 @theme inline {
   --animate-marquee: marquee var(--duration, 40s) linear infinite;
   --animate-marquee-vertical: marquee-vertical var(--duration, 40s) linear infinite;
-  --color-muted: #f4faf6;
-  --color-muted-foreground: #64748b;
-  --color-background: #f4faf6;
-  --color-foreground: #0f172a;
-  --color-primary: #22c55e;
-  --color-primary-foreground: #ffffff;
-  --color-border: #dcf2e3;
+  --color-muted: #5A5560;
+  --color-muted-foreground: #9D8D8F;
+  --color-background: #46344E;
+  --color-foreground: #F5F2F5;
+  --color-primary: #FAED26;
+  --color-primary-foreground: #2E2134;
+  --color-border: #5A5560;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-oswald), var(--font-bebas), sans-serif;
 }
 
 :root {
-  --background: #f4faf6;
-  --foreground: #0f172a;
-  --primary: #22c55e;
-  --primary-foreground: #ffffff;
-  --muted: #f4faf6;
-  --muted-foreground: #64748b;
-  --border: #dcf2e3;
+  --background: #46344E;
+  --foreground: #F5F2F5;
+  --primary: #FAED26;
+  --primary-foreground: #2E2134;
+  --muted: #5A5560;
+  --muted-foreground: #9D8D8F;
+  --border: #5A5560;
 
-  --parrot-primary: #22c55e;
-  --parrot-dark: #16a34a;
-  --parrot-light: #f0fdf4;
-  --parrot-canvas: #f4faf6;
-  --parrot-pill: #dcfce7;
-  --parrot-border: #bbf7d0;
-  --slate-subtle: #f8fafc;
+  /* Strict Speedways Redesign Palette */
+  --sw-yellow: #FAED26;
+  --sw-purple: #46344E;
+  --sw-purple-deep: #2E2134;
+  --sw-purple-surface: #392A40;
+  --sw-purple-grey: #5A5560;
+  --sw-warm-grey: #9D8D8F;
+  --sw-taupe: #9B786F;
+  --sw-offwhite: #F5F2F5;
 
-  /* InfoCard variables */
-  --border-color-1: #FF5613;
-  --border-color-2: #9F4EFF;
-  --border-color-3: #2196F3;
-  --border-bg-color: #f5f5f5;
-  --card-bg-color: #fff;
-  --shadow-color: #e0e0e0;
-  --text-color: #242424;
-  --hover-text-color-1: #000;
-  --hover-text-color-2: #fff;
-  --hover-text-color-3: #fff;
-  --font-family: 'Roboto Mono', monospace;
-  --rtl-font-family: 'Montserrat', sans-serif;
-  --pattern-color1: rgba(200,200,200,0.10);
-  /* Timeline & Shadcn Design Tokens */
-  --hu-font-geist: var(--font-geist, sans-serif);
-  --hu-font-jetbrains: var(--font-jetbrains-mono, monospace);
-  --radius: 0.8rem;
-  --card-radius: 1rem;
-  --hu-background: 0, 0%, 100%;
-  --hu-foreground: 0, 0%, 14%;
-  --hu-card: 0, 0%, 99%;
-  --hu-card-foreground: 0, 0%, 14%;
-  --hu-primary: 142, 71%, 45%;
-  --hu-primary-foreground: 0, 0%, 98%;
-  --hu-secondary: 0, 0%, 97%;
-  --hu-secondary-foreground: 0, 0%, 20%;
-  --hu-muted: 0, 0%, 97%;
-  --hu-muted-foreground: 0, 0%, 56%;
-  --hu-accent: 0, 0%, 96%;
-  --hu-accent-foreground: 0, 0%, 20%;
-  --hu-destructive: 9, 96%, 47%;
-  --hu-destructive-foreground: 0, 0%, 98%;
-  --hu-border: 0, 0%, 92%;
-  --hu-input: 0, 0%, 100%;
-  --hu-ring: 0, 0%, 71%;
-  --color-fd-background: hsl(var(--hu-background));
-  --color-fd-card: hsl(var(--hu-background));
-}
-
-.dark {
-  --hu-background: 0, 0%, 7%;
-  --hu-foreground: 0, 0%, 100%;
-  --hu-card: 0, 0%, 9%;
-  --hu-card-foreground: 0, 0%, 100%;
-  --hu-primary: 142, 71%, 45%;
-  --hu-primary-foreground: 0, 0%, 98%;
-  --hu-secondary: 0, 0%, 15%;
-  --hu-secondary-foreground: 0, 0%, 100%;
-  --hu-muted: 0, 0%, 15%;
-  --hu-muted-foreground: 0, 0%, 71%;
-  --hu-accent: 0, 0%, 15%;
-  --hu-accent-foreground: 0, 0%, 100%;
-  --hu-destructive: 0, 84%, 50%;
-  --hu-destructive-foreground: 0, 0%, 98%;
-  --hu-border: 0, 0%, 100%, 10%;
-  --hu-input: 0, 0%, 100%, 5%;
-  --hu-ring: 0, 0%, 56%;
-  --color-fd-background: hsl(var(--hu-background));
-  --color-fd-card: hsl(var(--hu-background));
-
-  --border-color-1: #DAFF3E;
-  --border-color-2: #9F4EFF;
-  --border-color-3: #2196F3;
-  --border-bg-color: #242424;
-  --card-bg-color: #000;
-  --shadow-color: #242424;
-  --text-color: #f5f5f5;
-  --hover-text-color-1: #242424;
-  --hover-text-color-2: #000;
-  --hover-text-color-3: #242424;
-  --font-family: 'Roboto Mono', monospace;
-  --rtl-font-family: 'Montserrat', sans-serif;
-  --pattern-color1: rgba(230,230,230,0.15);
-  --pattern-color2: rgba(240,240,240,0.15);
+  --radius: 0.5rem;
+  --card-radius: 0.75rem;
 }
 
 html {
@@ -113,11 +44,15 @@ html {
 }
 
 body {
-  background-color: #f4faf6;
-  color: #0f172a;
-  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #46344E;
+  color: #F5F2F5;
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-oswald), var(--font-bebas), sans-serif;
 }
 
 /* Custom scrollbar */
@@ -126,14 +61,14 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #f4faf6;
+  background: #2E2134;
 }
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #5A5560;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #FAED26;
 }
 
 /* Keyframes for Marquee */
@@ -174,15 +109,15 @@ body {
 @keyframes beacon-pulse {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+    box-shadow: 0 0 0 0 rgba(250, 237, 38, 0.7);
   }
   70% {
     transform: scale(1.05);
-    box-shadow: 0 0 0 12px rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 12px rgba(250, 237, 38, 0);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+    box-shadow: 0 0 0 0 rgba(250, 237, 38, 0);
   }
 }
 
@@ -190,92 +125,45 @@ body {
   animation: beacon-pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
 }
 
-/* ========================================================
-   PREMIUM SHADOWS & ANIMATED BORDER UTILITIES
-   ======================================================== */
-
-/* 1. Animated Border Gradient Flow */
-@keyframes border-gradient-shift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
-}
-
-/* 1. Precision Corporate Border Utilities */
+/* Editorial cinematic utilities */
 .animated-border-flow {
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-  transition: all 0.25s ease;
+  border: 1px solid rgba(157, 141, 143, 0.25);
+  box-shadow: 0 12px 30px -10px rgba(20, 12, 26, 0.55);
+  transition: all 0.3s ease;
 }
 
 .hover-border-flow {
-  border: 1px solid #e2e8f0;
-  transition: all 0.25s ease;
+  border: 1px solid rgba(157, 141, 143, 0.22);
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .hover-border-flow:hover {
-  border-color: #16a34a;
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+  border-color: rgba(250, 237, 38, 0.65);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px -12px rgba(18, 10, 24, 0.75), 0 0 24px -8px rgba(250, 237, 38, 0.16);
 }
 
-/* 2. Shimmer sweep line along border bottom */
-@keyframes shimmer-sweep {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-.shimmer-bottom-border {
-  position: relative;
-  overflow: hidden;
-}
-.shimmer-bottom-border::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(22, 163, 74, 0.6), transparent);
-  animation: shimmer-sweep 3.5s infinite ease-in-out;
-}
-
-/* 3. Premium layered card shadow */
 .card-premium-shadow {
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
-  transition: all 0.25s ease;
+  box-shadow: 0 12px 32px -8px rgba(18, 10, 24, 0.5), 0 2px 8px rgba(18, 10, 24, 0.35);
+  transition: all 0.3s ease;
 }
 .card-premium-shadow:hover {
-  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 20px 44px -10px rgba(18, 10, 24, 0.7), 0 0 22px -6px rgba(250, 237, 38, 0.14);
 }
 
-/* 4. Refined Corporate CTA Button */
 .btn-glow-pulse {
-  transition: all 0.2s ease;
+  transition: all 0.25s ease;
 }
 .btn-glow-pulse:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+  box-shadow: 0 8px 24px rgba(250, 237, 38, 0.28);
 }
 
-/* 5. Deep Floating Flyout Menu Shadow */
-.flyout-premium-shadow {
-  box-shadow: 
-    0 10px 25px -5px rgba(15, 23, 42, 0.08),
-    0 25px 65px -12px rgba(15, 23, 42, 0.12),
-    0 0 35px -5px rgba(34, 197, 94, 0.12);
+/* Moody purple-warm-grey cinematic grading helper for photography */
+.cinematic-photo-grade {
+  filter: saturate(0.78) contrast(1.08) brightness(0.92);
 }
 
-/* 6. Soft Floating Micro-Animations */
+/* Soft Floating Micro-Animations */
 @keyframes soft-float {
   0%, 100% {
     transform: translateY(0px);
@@ -285,25 +173,6 @@ body {
   }
 }
 
-@keyframes soft-float-delayed {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(8px);
-  }
-}
-
 .animate-float {
   animation: soft-float 5s ease-in-out infinite;
 }
-
-.animate-float-delayed {
-  animation: soft-float-delayed 6s ease-in-out infinite 1s;
-}
-
-.animate-float-slow {
-  animation: soft-float 7s ease-in-out infinite 0.5s;
-}
-
-

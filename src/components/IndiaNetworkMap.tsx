@@ -968,21 +968,21 @@ export default function IndiaNetworkMap() {
   }, [selectedHubId]);
 
   return (
-    <section className="py-16 md:py-24 bg-white border-b border-slate-200/80 relative overflow-hidden">
+    <section className="py-16 md:py-24 bg-[#392A40] border border-[#5A5560]/60 rounded-2xl relative overflow-hidden">
       {/* Decorative background glow */}
-      <div className="pointer-events-none absolute top-1/4 -left-32 w-96 h-96 rounded-full bg-green-100/50 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-10 -right-32 w-96 h-96 rounded-full bg-emerald-100/50 blur-3xl" />
+      <div className="pointer-events-none absolute top-1/4 -left-32 w-96 h-96 rounded-full bg-[#FAED26]/8 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-10 -right-32 w-96 h-96 rounded-full bg-[#46344E]/60 blur-3xl" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-2 rounded-full border border-green-200 bg-green-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-green-700 shadow-2xs mb-4">
-            <Compass className="w-3.5 h-3.5 text-[#48B83D]" />
+          <div className="inline-flex items-center gap-2 rounded border border-[#FAED26]/40 bg-[#2E2134] px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-[#FAED26] mb-4">
+            <Compass className="w-3.5 h-3.5 text-[#FAED26]" />
             Pan-India Footprint &amp; Operations
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-[#F5F2F5] tracking-wide leading-tight">
             185+ Cities Nationwide,{" "}
-            <span className="bg-gradient-to-r from-[#48B83D] to-emerald-600 bg-clip-text text-transparent">
+            <span className="text-[#FAED26]">
               One Unified Standard
             </span>
           </h2>
@@ -991,7 +991,7 @@ export default function IndiaNetworkMap() {
         {/* Filter Pills with Anchored City Dropdowns */}
         <div
           ref={dropdownContainerRef}
-          className="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-slate-100 relative"
+          className="flex flex-wrap items-center justify-between gap-4 mb-4 pb-4 border-b border-[#5A5560]/50 relative"
         >
           <div className="flex flex-wrap items-center gap-2">
             {["All", "Direct Metros", "North India", "South India", "West India", "East India"].map((cat) => {
@@ -1007,10 +1007,10 @@ export default function IndiaNetworkMap() {
                       setRegionFilter(cat);
                       setOpenDropdown((prev) => (prev === cat ? null : cat));
                     }}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
                       isActive
-                        ? "bg-[#48B83D] text-white shadow-sm ring-2 ring-green-600/20"
-                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                        ? "bg-[#FAED26] text-[#2E2134] border-[#FAED26] shadow-[0_4px_14px_rgba(250,237,38,0.28)]"
+                        : "bg-[#2E2134] text-[#F5F2F5] border-[#5A5560]/60 hover:border-[#FAED26]/60 hover:text-[#FAED26]"
                     }`}
                   >
                     <span>{cat === "Direct Metros" ? "★ 6 Direct Metros" : cat}</span>
@@ -1023,8 +1023,8 @@ export default function IndiaNetworkMap() {
 
                   {/* Dropdown Menu directly below this direction */}
                   {isOpen && (
-                    <div className="absolute left-0 top-full mt-2 w-72 sm:w-80 max-h-84 overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slate-200 p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
-                      <div className="px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-slate-500 border-b border-slate-100 flex items-center justify-between">
+                    <div className="absolute left-0 top-full mt-2 w-72 sm:w-80 max-h-84 overflow-y-auto bg-[#2E2134] rounded-xl shadow-2xl border border-[#FAED26]/40 p-2 z-50 animate-in fade-in zoom-in-95 duration-150">
+                      <div className="px-3 py-2 text-[11px] font-bold uppercase tracking-wider text-[#9D8D8F] border-b border-[#5A5560]/50 flex items-center justify-between">
                         <span>
                           {cat === "Direct Metros"
                             ? "6 Direct Metro Hubs"
@@ -1032,12 +1032,12 @@ export default function IndiaNetworkMap() {
                             ? "All Network Cities"
                             : `${cat} Cities`}
                         </span>
-                        <span className="text-[10px] text-green-700 bg-green-50 border border-green-200 px-2 py-0.5 rounded-full font-bold">
+                        <span className="text-[10px] text-[#2E2134] bg-[#FAED26] px-2 py-0.5 rounded font-bold">
                           {categoryCities.length} Cities
                         </span>
                       </div>
 
-                      <div className="py-1 space-y-0.5 max-h-64 overflow-y-auto divide-y divide-slate-50">
+                      <div className="py-1 space-y-0.5 max-h-64 overflow-y-auto divide-y divide-[#5A5560]/30">
                         {categoryCities.map((city) => {
                           const isSelected = selectedHubId === city.id;
 
@@ -1050,28 +1050,28 @@ export default function IndiaNetworkMap() {
                                 setRegionFilter(cat);
                                 setOpenDropdown(null);
                               }}
-                              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-left text-xs transition-colors cursor-pointer group ${
+                              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-left text-xs transition-colors cursor-pointer group ${
                                 isSelected
-                                  ? "bg-green-50 text-green-900 font-bold border border-green-200"
-                                  : "text-slate-700 hover:bg-slate-50"
+                                  ? "bg-[#46344E] text-[#FAED26] font-bold border border-[#FAED26]/50"
+                                  : "text-[#F5F2F5] hover:bg-[#46344E]/60"
                               }`}
                             >
                               <div className="flex items-center gap-2.5">
                                 <MapPin
                                   className={`w-3.5 h-3.5 shrink-0 ${
                                     isSelected
-                                      ? "text-green-600"
-                                      : "text-slate-400 group-hover:text-green-600"
+                                      ? "text-[#FAED26]"
+                                      : "text-[#9D8D8F] group-hover:text-[#FAED26]"
                                   }`}
                                 />
                                 <div>
-                                  <div className="font-semibold text-slate-900 flex items-center gap-1.5">
+                                  <div className="font-semibold text-[#F5F2F5] flex items-center gap-1.5">
                                     <span>{city.city}</span>
                                     {isSelected && (
-                                      <CheckCircle2 className="w-3 h-3 text-green-600 shrink-0" />
+                                      <CheckCircle2 className="w-3 h-3 text-[#FAED26] shrink-0" />
                                     )}
                                   </div>
-                                  <div className="text-[10px] text-slate-400 font-normal">
+                                  <div className="text-[10px] text-[#9D8D8F] font-normal">
                                     {city.state}
                                   </div>
                                 </div>
@@ -1079,7 +1079,7 @@ export default function IndiaNetworkMap() {
 
                               {city.isDirectMetro && (
                                 <div className="text-right shrink-0">
-                                  <span className="text-[9.5px] font-bold bg-green-100 text-green-800 px-1.5 py-0.5 rounded border border-green-200">
+                                  <span className="text-[9.5px] font-bold bg-[#FAED26] text-[#2E2134] px-1.5 py-0.5 rounded">
                                     Direct Hub
                                   </span>
                                 </div>
@@ -1096,77 +1096,76 @@ export default function IndiaNetworkMap() {
           </div>
 
           <div className="relative min-w-[220px]">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#9D8D8F] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               placeholder="Search major cities..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-800 placeholder-slate-400 bg-slate-50 focus:bg-white focus:outline-hidden focus:border-green-500 transition-colors"
+              className="w-full pl-9 pr-3 py-1.5 rounded-lg border border-[#5A5560] text-xs text-[#F5F2F5] placeholder-[#9D8D8F] bg-[#2E2134] focus:bg-[#261A2C] focus:outline-hidden focus:border-[#FAED26] transition-colors"
             />
           </div>
         </div>
 
         {/* Selected Hub Live Status Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-8 p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs text-slate-600">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-8 p-3.5 rounded-xl bg-[#2E2134] border border-[#5A5560]/60 text-xs text-[#9D8D8F]">
           <div className="flex items-center gap-2">
-            <span className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400">
+            <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#9D8D8F]">
               Active City:
             </span>
-            <span className="font-extrabold text-slate-900 flex items-center gap-1.5 bg-white px-2.5 py-1 rounded-lg border border-slate-200 shadow-2xs">
-              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+            <span className="font-extrabold text-[#F5F2F5] flex items-center gap-1.5 bg-[#46344E] px-2.5 py-1 rounded border border-[#FAED26]/40">
+              <span className="w-2 h-2 rounded-full bg-[#FAED26] animate-pulse" />
               {activeHub.city} ({activeHub.state})
             </span>
-            <span className="text-slate-400">•</span>
-            <span className="text-green-700 font-bold">{activeHub.type}</span>
+            <span className="text-[#5A5560]">•</span>
+            <span className="text-[#FAED26] font-bold">{activeHub.type}</span>
           </div>
-          <div className="flex items-center gap-4 text-[11px] text-slate-500">
+          <div className="flex items-center gap-4 text-[11px] text-[#9D8D8F]">
             <span>
-              Guaranteed SLA: <strong className="text-slate-800">{activeHub.leadTime}</strong>
+              Guaranteed SLA: <strong className="text-[#F5F2F5]">{activeHub.leadTime}</strong>
             </span>
-            <span className="text-slate-300">|</span>
+            <span className="text-[#5A5560]">|</span>
             <span>
-              Fleet: <strong className="text-green-700">{activeHub.fleetStrength}</strong>
+              Fleet: <strong className="text-[#FAED26]">{activeHub.fleetStrength}</strong>
             </span>
           </div>
         </div>
 
         {/* Interactive India Map Visual Container */}
-        <div className="w-full bg-gradient-to-br from-[#F5FDF7] via-[#EEFBF1] to-[#E2F7E7] rounded-3xl p-6 sm:p-8 relative overflow-hidden border-2 border-green-300/80 border-b-[6px] border-b-green-500 shadow-[0_20px_45px_-12px_rgba(22,101,52,0.16),0_6px_18px_rgba(0,0,0,0.03),inset_0_2px_1px_rgba(255,255,255,0.95)] flex flex-col justify-between min-h-[640px] sm:min-h-[740px]">
-          {/* Light Grid & Radar Texture */}
+        <div className="w-full bg-gradient-to-br from-[#2E2134] via-[#261A2C] to-[#1E1423] rounded-2xl p-6 sm:p-8 relative overflow-hidden border border-[#FAED26]/35 shadow-[0_22px_50px_-14px_rgba(18,10,24,0.85)] flex flex-col justify-between min-h-[640px] sm:min-h-[740px]">
+          {/* Radar Grid Texture */}
           <div
-            className="absolute inset-0 opacity-25 pointer-events-none"
+            className="absolute inset-0 opacity-20 pointer-events-none"
             style={{
               backgroundImage:
-                "radial-gradient(#16a34a 1.2px, transparent 1.2px), linear-gradient(to right, rgba(22,163,74,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(22,163,74,0.07) 1px, transparent 1px)",
+                "radial-gradient(#FAED26 1.2px, transparent 1.2px), linear-gradient(to right, rgba(157,141,143,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(157,141,143,0.12) 1px, transparent 1px)",
               backgroundSize: "24px 24px, 48px 48px, 48px 48px",
             }}
           />
 
           {/* Top Telemetry Header inside Map */}
-          <div className="relative z-10 flex items-center justify-between border-b border-green-200/90 pb-4 mb-2">
+          <div className="relative z-10 flex items-center justify-between border-b border-[#5A5560]/60 pb-4 mb-2">
             <div className="flex items-center gap-2">
               <span className="relative flex h-2.5 w-2.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-green-600" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FAED26] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#FAED26]" />
               </span>
-              <span className="text-xs font-mono font-bold tracking-wider text-green-900 uppercase">
+              <span className="text-xs font-mono font-bold tracking-wider text-[#FAED26] uppercase">
                 Speedways Fleet Radar • Live Pan-India Grid
               </span>
             </div>
-            <span className="text-[11px] font-mono font-semibold text-slate-600">
+            <span className="text-[11px] font-mono font-semibold text-[#9D8D8F]">
               185+ Cities Connected
             </span>
           </div>
 
           {/* MAP CANVAS with Exact India Map & Plotted City Beacons */}
           <div className="relative w-full max-w-[560px] aspect-[975/1024] my-auto mx-auto flex items-center justify-center">
-            {/* The India Map with State Outlines in Lighter Shades */}
             <Image
               src="/images/india-map-transparent.png"
               alt="Speedways Pan-India Network Map"
               fill
-              className="object-contain pointer-events-none select-none opacity-80 filter drop-shadow-[0_2px_8px_rgba(22,101,52,0.12)]"
+              className="object-contain pointer-events-none select-none opacity-65 brightness-110 contrast-110 saturate-50 filter drop-shadow-[0_4px_18px_rgba(250,237,38,0.12)]"
               priority
             />
 
@@ -1184,33 +1183,30 @@ export default function IndiaNetworkMap() {
                   title={`${hub.city} - ${hub.type}`}
                 >
                   <span className="relative flex h-5 w-5 items-center justify-center">
-                    {/* Pulse Ring */}
                     {hub.isDirectMetro ? (
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75" />
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FAED26] opacity-75" />
                     ) : (
-                      <span className="animate-pulse absolute inline-flex h-3.5 w-3.5 rounded-full bg-emerald-400 opacity-40" />
+                      <span className="animate-pulse absolute inline-flex h-3.5 w-3.5 rounded-full bg-[#9D8D8F] opacity-50" />
                     )}
 
-                    {/* Beacon Core Dot */}
                     <span
                       className={`relative inline-flex rounded-full items-center justify-center font-black text-[9px] shadow-md transition-all ${
                         isSelected
-                          ? "h-5 w-5 bg-green-700 text-white ring-3 ring-green-300 shadow-lg"
+                          ? "h-5 w-5 bg-[#FAED26] text-[#2E2134] ring-3 ring-[#FAED26]/40 shadow-lg"
                           : hub.isDirectMetro
-                          ? "h-4 w-4 bg-[#48B83D] text-white border-2 border-white shadow"
-                          : "h-3 w-3 bg-emerald-600 border-2 border-white shadow-2xs"
+                          ? "h-4 w-4 bg-[#FAED26] text-[#2E2134] border border-[#2E2134] shadow"
+                          : "h-3 w-3 bg-[#9B786F] border border-[#F5F2F5] shadow-2xs"
                       }`}
                     >
                       {hub.isDirectMetro ? "★" : ""}
                     </span>
                   </span>
 
-                  {/* Floating City Label */}
                   <span
-                    className={`absolute left-1/2 -translate-x-1/2 -bottom-5 whitespace-nowrap text-[10px] font-bold px-2 py-0.5 rounded-md shadow-md transition-all pointer-events-none ${
+                    className={`absolute left-1/2 -translate-x-1/2 -bottom-5 whitespace-nowrap text-[10px] font-bold px-2 py-0.5 rounded shadow-md transition-all pointer-events-none ${
                       isSelected
-                        ? "bg-green-700 text-white font-extrabold scale-105 border border-green-500 z-30"
-                        : "bg-white/95 text-slate-800 border border-green-200/90 group-hover:text-green-800 group-hover:border-green-400 group-hover:bg-white"
+                        ? "bg-[#FAED26] text-[#2E2134] font-extrabold scale-105 border border-[#2E2134] z-30"
+                        : "bg-[#2E2134]/95 text-[#F5F2F5] border border-[#5A5560] group-hover:text-[#FAED26] group-hover:border-[#FAED26]"
                     }`}
                   >
                     {hub.city}
@@ -1221,18 +1217,18 @@ export default function IndiaNetworkMap() {
           </div>
 
           {/* Bottom Legend inside Map */}
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-green-200/90 text-[11px] text-slate-700">
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#5A5560]/60 text-[11px] text-[#9D8D8F]">
             <div className="flex items-center gap-4">
               <span className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#48B83D] inline-block shadow-2xs" />
-                <strong className="text-slate-900">★ 6 Direct Metros</strong> (Mumbai HO, BLR, HYD, MAA, DEL, Pune)
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FAED26] inline-block shadow-2xs" />
+                <strong className="text-[#F5F2F5]">★ 6 Direct Metros</strong> (Mumbai HO, BLR, HYD, MAA, DEL, Pune)
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-600 inline-block" />
-                <span className="font-semibold text-slate-700">Strategic Hubs</span>
+                <span className="w-2 h-2 rounded-full bg-[#9B786F] inline-block" />
+                <span className="font-semibold text-[#9D8D8F]">Strategic Hubs</span>
               </span>
             </div>
-            <span className="text-green-900 font-bold font-mono">185+ Managed Cities</span>
+            <span className="text-[#FAED26] font-bold font-mono">185+ Managed Cities</span>
           </div>
         </div>
       </div>

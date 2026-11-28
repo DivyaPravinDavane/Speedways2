@@ -2,12 +2,9 @@ import type { ComponentProps } from "react";
 import {
   Logo01,
   Logo02,
-  Logo03,
-  Logo04,
   Logo05,
   Logo06,
   Logo07,
-  Logo08,
   Logo09,
 } from "@/components/ui/testimonials-13-utils/logos";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -84,21 +81,21 @@ const testimonials = [
 ];
 
 const Testimonials = ({ hideHeader = false }: { hideHeader?: boolean }) => (
-  <div className={hideHeader ? "px-2 py-4" : "px-6 py-20"}>
+  <div className={hideHeader ? "px-2 py-4" : "px-6 py-20 bg-[#46344E] text-[#F5F2F5]"}>
     {!hideHeader && (
       <div className="text-center max-w-3xl mx-auto mb-10">
-        <span className="text-xs font-bold uppercase tracking-wider text-green-700 bg-green-100 px-3 py-1 rounded-full">
+        <span className="text-xs font-bold uppercase tracking-widest text-[#2E2134] bg-[#FAED26] px-3.5 py-1 rounded inline-block">
           Enterprise Mobility Case Studies
         </span>
-        <h2 className="text-center font-bold text-3xl sm:text-4xl text-slate-900 mt-3 tracking-tight">
+        <h2 className="font-display text-center font-bold text-3xl sm:text-4xl lg:text-5xl uppercase text-[#F5F2F5] mt-3 tracking-wide">
           Enterprise Success Stories
         </h2>
-        <p className="mt-2.5 text-center text-slate-600 text-sm sm:text-base leading-relaxed">
+        <p className="mt-2.5 text-center text-[#9D8D8F] text-sm sm:text-base leading-relaxed">
           Proven execution and verified trust from procurement heads, corporate travel desks, and administration leaders across India
         </p>
       </div>
     )}
-    <div className={`mask-x-from-80% space-y-px border border-slate-200/90 rounded-3xl bg-slate-50/60 overflow-hidden shadow-sm ${hideHeader ? "mt-2" : "mt-8"}`}>
+    <div className={`mask-x-from-80% space-y-px border border-[#5A5560]/60 rounded-2xl bg-[#2E2134]/80 overflow-hidden shadow-lg ${hideHeader ? "mt-2" : "mt-8"}`}>
       <Marquee className="py-0 [--duration:50s] [--gap:0px]" pauseOnHover>
         <TestimonialList />
       </Marquee>
@@ -113,37 +110,37 @@ const TestimonialList = ({ className, ...props }: ComponentProps<"div">) =>
       key={testimonial.id}
     >
       <div
-        className={cn("rounded-xl border bg-background shadow-xs/3", className)}
+        className={cn("rounded-xl border border-[#5A5560]/60 bg-[#392A40] text-[#F5F2F5] shadow-md", className)}
         {...props}
       >
         <div className="p-6">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-3">
-              <Avatar className="size-10">
+              <Avatar className="size-10 border border-[#FAED26]/50">
                 <AvatarImage
                   className="object-cover"
                   src={testimonial.avatar}
                 />
-                <AvatarFallback className="bg-primary font-medium text-primary-foreground text-xl">
+                <AvatarFallback className="bg-[#FAED26] font-bold text-[#2E2134] text-xl">
                   {testimonial.name.charAt(0)}
                 </AvatarFallback>
               </Avatar>
               <div>
-                <p className="font-medium">{testimonial.name}</p>
-                <p className="text-muted-foreground text-sm">
+                <p className="font-bold text-[#F5F2F5]">{testimonial.name}</p>
+                <p className="text-[#9D8D8F] text-xs">
                   {testimonial.designation}
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-green-50 border border-green-200 text-green-700 text-xs font-bold shrink-0">
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#2E2134] border border-[#FAED26]/40 text-[#FAED26] text-[11px] font-bold shrink-0">
               <span>{testimonial.company}</span>
             </div>
           </div>
-          <p className="mt-5 text-[17px]">{testimonial.testimonial}</p>
+          <p className="mt-5 text-sm text-[#F5F2F5]/90 leading-relaxed">{testimonial.testimonial}</p>
         </div>
       </div>
       <div className="mask-y-from-75% mask-x-from-75% relative flex h-42 w-96 items-center justify-center p-6">
-        <testimonial.logo className="h-20 w-50 text-muted-foreground" />
+        <testimonial.logo className="h-20 w-50 text-[#9D8D8F]" />
 
         <div
           className="absolute inset-0 isolate -z-1 opacity-15"

@@ -9,8 +9,6 @@ import {
   Menu,
   X,
   ArrowRight,
-  MapPin,
-  Sparkles,
 } from "lucide-react";
 
 export default function Navbar() {
@@ -122,42 +120,41 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-white transition-all duration-300 ${
+      className={`sticky top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "shadow-[0_10px_30px_-10px_rgba(15,23,42,0.12)] border-b border-slate-200"
-          : "border-b border-slate-200/80"
+          ? "bg-[#2E2134]/95 backdrop-blur-xl shadow-[0_14px_35px_-10px_rgba(18,10,24,0.75)] border-b border-[#FAED26]/25"
+          : "bg-[#46344E]/90 backdrop-blur-md border-b border-[#5A5560]/50"
       }`}
     >
       {/* Top Corporate Utility Bar */}
-      <div className="bg-slate-900 text-slate-300 text-[11.5px] py-1.5 px-4 sm:px-6 lg:px-4 xl:px-8 border-b border-slate-800 hidden md:block">
+      <div className="bg-[#261A2C] text-[#9D8D8F] text-[11px] py-1.5 px-4 sm:px-6 lg:px-4 xl:px-8 border-b border-[#5A5560]/40 hidden md:block">
         <div className="w-full max-w-[1536px] mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-4 text-slate-300 font-medium">
-            <a href="tel:9820630817" className="flex items-center gap-1.5 hover:text-white transition-colors">
-              <PhoneCall className="w-3 h-3 text-[#48B83D]" />
-              <span>24×7 Central Support: <strong className="text-white">+91 98206 30817</strong></span>
+          <div className="flex items-center gap-4 text-[#9D8D8F] font-medium">
+            <a href="tel:9820630817" className="flex items-center gap-1.5 hover:text-[#FAED26] transition-colors">
+              <PhoneCall className="w-3 h-3 text-[#FAED26]" />
+              <span>24×7 Central Support: <strong className="text-[#F5F2F5]">+91 98206 30817</strong></span>
             </a>
-            <span className="text-slate-700">|</span>
-            <a href="mailto:info@speedwaysftm.com" className="flex items-center gap-1.5 hover:text-white transition-colors">
-              <Mail className="w-3 h-3 text-[#48B83D]" />
-              <span>Corporate RFPs: <strong className="text-white">info@speedwaysftm.com</strong></span>
+            <span className="text-[#5A5560]">|</span>
+            <a href="mailto:info@speedwaysftm.com" className="flex items-center gap-1.5 hover:text-[#FAED26] transition-colors">
+              <Mail className="w-3 h-3 text-[#FAED26]" />
+              <span>Corporate RFPs: <strong className="text-[#F5F2F5]">info@speedwaysftm.com</strong></span>
             </a>
-            <span className="text-slate-700">|</span>
+            <span className="text-[#5A5560]">|</span>
             <Link
               href="/#enquiry"
               onClick={(e) => handleNavClick(e, "#enquiry")}
-              className="flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors"
+              className="flex items-center gap-1.5 text-[#9D8D8F] hover:text-[#FAED26] transition-colors"
             >
-              <ArrowRight className="w-3 h-3 text-[#48B83D]" />
+              <ArrowRight className="w-3 h-3 text-[#FAED26]" />
               <span>Get in touch for more details</span>
             </Link>
           </div>
-
         </div>
       </div>
 
       {/* 1. MAIN NAVBAR */}
       <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-4 xl:px-8">
-        <div className="flex items-center justify-between gap-2 lg:gap-3 xl:gap-6 h-[74px]">
+        <div className="flex items-center justify-between gap-2 lg:gap-3 xl:gap-6 h-[72px]">
           {/* Brand Logo (Official SPEEDWAYS Logo) */}
           <Link
             href="/#about"
@@ -168,12 +165,12 @@ export default function Navbar() {
             <img
               src="/images/speedways-wordmark.png"
               alt="SPEEDWAYS Fleet & Travel Management"
-              className="h-5 xl:h-6 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+              className="h-5 xl:h-6 w-auto object-contain brightness-0 invert transition-transform duration-300 group-hover:scale-[1.02]"
             />
           </Link>
 
           {/* Desktop Navigation Links: In-Page Section Anchors Following Requested Flow */}
-          <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1 2xl:space-x-2.5 text-[11.5px] xl:text-[12.5px] 2xl:text-[13.5px] font-semibold text-slate-800">
+          <nav className="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5 2xl:space-x-3 text-[11.5px] xl:text-[12.5px] 2xl:text-[13px] font-medium text-[#F5F2F5]/85">
             {navLinks.map((item) => {
               const isActive = pathname === "/" && activeSection === item.id;
 
@@ -182,24 +179,28 @@ export default function Navbar() {
                   key={item.id}
                   href={`/${item.hash}`}
                   onClick={(e) => handleNavClick(e, item.hash)}
-                  className={`transition-colors py-6 px-1 xl:px-1.5 2xl:px-2 whitespace-nowrap cursor-pointer ${
+                  className={`relative transition-colors py-6 px-1 xl:px-1.5 2xl:px-2 whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? "text-[#48B83D] font-bold border-b-2 border-[#48B83D]"
-                      : "text-slate-800 hover:text-[#48B83D]"
+                      ? "text-[#FAED26] font-semibold"
+                      : "text-[#F5F2F5]/80 hover:text-[#FAED26]"
                   }`}
                 >
                   {item.label}
+                  {isActive && (
+                    <span className="absolute bottom-0 inset-x-1 h-[2px] bg-[#FAED26] shadow-[0_0_10px_rgba(250,237,38,0.8)]" />
+                  )}
                 </Link>
               );
             })}
           </nav>
 
           {/* Right Action Element: Attach Your Fleet Button */}
-          <div className="hidden lg:flex items-center shrink-0">
+          <div className="hidden lg:flex items-center gap-4 shrink-0">
+            <span className="h-5 w-px bg-[#FAED26]/40" aria-hidden="true" />
             <Link
               href="/#enquiry"
               onClick={(e) => handleNavClick(e, "#enquiry")}
-              className="inline-flex items-center justify-center px-4 xl:px-5 py-2.5 rounded-xl bg-green-600 hover:bg-green-700 active:scale-98 text-white font-bold text-xs xl:text-sm whitespace-nowrap transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md"
+              className="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#FAED26] hover:bg-[#f5e50f] active:scale-98 text-[#2E2134] font-bold text-xs xl:text-sm whitespace-nowrap transition-all duration-200 cursor-pointer shadow-[0_4px_18px_rgba(250,237,38,0.28)] hover:shadow-[0_6px_24px_rgba(250,237,38,0.45)]"
             >
               Attach Your Fleet
             </Link>
@@ -210,13 +211,13 @@ export default function Navbar() {
             <Link
               href="/#enquiry"
               onClick={(e) => handleNavClick(e, "#enquiry")}
-              className="px-4 py-2 rounded-xl bg-green-600 text-white text-xs font-bold"
+              className="px-4 py-2 rounded-lg bg-[#FAED26] text-[#2E2134] text-xs font-bold shadow-[0_2px_12px_rgba(250,237,38,0.25)]"
             >
               Enquiry
             </Link>
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-2.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors cursor-pointer"
+              className="p-2.5 rounded-lg text-[#F5F2F5] hover:text-[#FAED26] hover:bg-[#5A5560]/40 transition-colors cursor-pointer"
               aria-label="Toggle navigation menu"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -225,134 +226,50 @@ export default function Navbar() {
         </div>
       </div>
 
-
       {/* 3. MOBILE RESPONSIVE DRAWER */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-white border-b border-slate-200 px-5 pt-3 pb-6 space-y-3 max-h-[85vh] overflow-y-auto animate-in slide-in-from-top-4">
-          <div className="p-3 rounded-2xl bg-green-50 border border-green-200 text-center mb-2">
-            <span className="text-[11px] font-black uppercase tracking-wider text-green-800 block">
+        <div className="lg:hidden bg-[#2E2134] border-b border-[#5A5560] px-5 pt-3 pb-6 space-y-3 max-h-[85vh] overflow-y-auto animate-in slide-in-from-top-4">
+          <div className="p-3 rounded-xl bg-[#46344E] border border-[#FAED26]/30 text-center mb-2">
+            <span className="text-[11px] font-black uppercase tracking-wider text-[#FAED26] block">
               &ldquo;YOUR JOURNEY STARTS HERE…&rdquo;
             </span>
-            <span className="text-[10px] text-slate-600">
+            <span className="text-[10px] text-[#9D8D8F]">
               India&apos;s Premier B2B Fleet &amp; Travel Partner
             </span>
           </div>
 
           <div className="space-y-1">
-            <Link
-              href="/#about"
-              onClick={(e) => handleNavClick(e, "#about")}
-              className={`block px-3.5 py-2.5 rounded-xl text-sm font-bold ${
-                pathname === "/" && activeSection === "about"
-                  ? "bg-green-50 text-green-700"
-                  : "text-slate-800 hover:bg-slate-50"
-              }`}
-            >
-              About Speedways &amp; USP
-            </Link>
-
-            <Link
-              href="/#services"
-              onClick={(e) => handleNavClick(e, "#services")}
-              className={`block px-3.5 py-2.5 rounded-xl text-sm font-bold ${
-                pathname === "/" && activeSection === "services"
-                  ? "bg-green-50 text-green-700"
-                  : "text-slate-800 hover:bg-slate-50"
-              }`}
-            >
-              Mobility Services
-            </Link>
-
-            <Link
-              href="/#fleet"
-              onClick={(e) => handleNavClick(e, "#fleet")}
-              className={`block px-3.5 py-2.5 rounded-xl text-sm font-bold ${
-                pathname === "/" && activeSection === "fleet"
-                  ? "bg-green-50 text-green-700"
-                  : "text-slate-800 hover:bg-slate-50"
-              }`}
-            >
-              Vehicle Segments (Moving)
-            </Link>
-
-            <Link
-              href="/#technology"
-              onClick={(e) => handleNavClick(e, "#technology")}
-              className={`block px-3.5 py-2.5 rounded-xl text-sm font-bold ${
-                pathname === "/" && activeSection === "technology"
-                  ? "bg-green-50 text-green-700"
-                  : "text-slate-800 hover:bg-slate-50"
-              }`}
-            >
-              Technology Platform
-            </Link>
-
-            <Link
-              href="/#safety"
-              onClick={(e) => handleNavClick(e, "#safety")}
-              className={`block px-3.5 py-2.5 rounded-xl text-sm font-bold ${
-                pathname === "/" && activeSection === "safety"
-                  ? "bg-green-50 text-green-700"
-                  : "text-slate-800 hover:bg-slate-50"
-              }`}
-            >
-              Safety &amp; Compliance
-            </Link>
-
-            <Link
-              href="/#leadership"
-              onClick={(e) => handleNavClick(e, "#leadership")}
-              className={`block px-3.5 py-2.5 rounded-xl text-sm font-bold ${
-                pathname === "/" && activeSection === "leadership"
-                  ? "bg-green-50 text-green-700"
-                  : "text-slate-800 hover:bg-slate-50"
-              }`}
-            >
-              Leadership Team
-            </Link>
-
-            <Link
-              href="/#testimonials"
-              onClick={(e) => handleNavClick(e, "#testimonials")}
-              className={`block px-3.5 py-2.5 rounded-xl text-sm font-bold ${
-                pathname === "/" && activeSection === "testimonials"
-                  ? "bg-green-50 text-green-700"
-                  : "text-slate-800 hover:bg-slate-50"
-              }`}
-            >
-              Client Testimonials
-            </Link>
-
-            <Link
-              href="/#why-us"
-              onClick={(e) => handleNavClick(e, "#why-us")}
-              className={`block px-3.5 py-2.5 rounded-xl text-sm font-bold ${
-                pathname === "/" && activeSection === "why-us"
-                  ? "bg-green-50 text-green-700"
-                  : "text-slate-800 hover:bg-slate-50"
-              }`}
-            >
-              Why Speedways
-            </Link>
-
-            <Link
-              href="/#enquiry"
-              onClick={(e) => handleNavClick(e, "#enquiry")}
-              className={`block px-3.5 py-2.5 rounded-xl text-sm font-bold ${
-                pathname === "/" && activeSection === "enquiry"
-                  ? "bg-green-50 text-green-700"
-                  : "text-slate-800 hover:bg-slate-50"
-              }`}
-            >
-              Enquiry &amp; RFP Desk
-            </Link>
+            {[
+              { hash: "#about", id: "about", label: "About Speedways & USP" },
+              { hash: "#services", id: "services", label: "Mobility Services" },
+              { hash: "#fleet", id: "fleet", label: "Vehicle Segments (Moving)" },
+              { hash: "#technology", id: "technology", label: "Technology Platform" },
+              { hash: "#safety", id: "safety", label: "Safety & Compliance" },
+              { hash: "#leadership", id: "leadership", label: "Leadership Team" },
+              { hash: "#testimonials", id: "testimonials", label: "Client Testimonials" },
+              { hash: "#why-us", id: "why-us", label: "Why Speedways" },
+              { hash: "#enquiry", id: "enquiry", label: "Enquiry & RFP Desk" },
+            ].map((item) => (
+              <Link
+                key={item.id}
+                href={`/${item.hash}`}
+                onClick={(e) => handleNavClick(e, item.hash)}
+                className={`block px-3.5 py-2.5 rounded-lg text-sm font-bold transition-colors ${
+                  pathname === "/" && activeSection === item.id
+                    ? "bg-[#46344E] text-[#FAED26] border-l-2 border-[#FAED26]"
+                    : "text-[#F5F2F5]/90 hover:bg-[#46344E]/60 hover:text-[#FAED26]"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
 
-          <div className="pt-4 border-t border-slate-100 flex flex-col gap-2.5">
+          <div className="pt-4 border-t border-[#5A5560]/50 flex flex-col gap-2.5">
             <Link
               href="/#enquiry"
               onClick={(e) => handleNavClick(e, "#enquiry")}
-              className="flex items-center justify-center gap-2 py-3 rounded-full bg-[#48B83D] text-white text-sm font-bold shadow-md shadow-green-500/20"
+              className="flex items-center justify-center gap-2 py-3 rounded-lg bg-[#FAED26] text-[#2E2134] text-sm font-bold shadow-md"
             >
               <span>Submit Corporate Enquiry</span>
               <ArrowRight className="w-4 h-4" />
@@ -360,9 +277,9 @@ export default function Navbar() {
 
             <a
               href="tel:9820630817"
-              className="flex items-center justify-center gap-2 py-2.5 rounded-full bg-slate-50 text-slate-800 text-xs font-bold border border-slate-200"
+              className="flex items-center justify-center gap-2 py-2.5 rounded-lg bg-[#46344E] text-[#F5F2F5] text-xs font-bold border border-[#5A5560]"
             >
-              <PhoneCall className="w-3.5 h-3.5 text-green-600" />
+              <PhoneCall className="w-3.5 h-3.5 text-[#FAED26]" />
               <span>24×7 Operations: 9820630817</span>
             </a>
           </div>

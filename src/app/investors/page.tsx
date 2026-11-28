@@ -9,54 +9,50 @@ import {
   TrendingUp,
   ShieldCheck,
   Leaf,
-  Building2,
   FileCheck,
-  CheckCircle2,
   ArrowRight,
-  PieChart,
-  Award,
-  Globe2,
   PhoneCall,
   Mail,
-  Download,
 } from "lucide-react";
 
 export default function InvestorsPage() {
   return (
-    <div className="bg-[#F4FAF6] min-h-screen">
+    <div className="bg-[#46344E] min-h-screen text-[#F5F2F5]">
       {/* 1. Breadcrumbs */}
-      <div className="bg-slate-50 border-b border-slate-200/80">
+      <div className="bg-[#2E2134] border-b border-[#5A5560]/60">
         <Breadcrumbs items={[{ label: "Investors & Corporate Governance" }]} />
       </div>
 
       {/* 2. Hero Section */}
-      <section className="relative py-16 sm:py-24 bg-gradient-to-b from-slate-50 via-white to-white overflow-hidden border-b border-slate-100">
+      <section className="relative py-16 sm:py-24 bg-[#46344E] overflow-hidden border-b border-[#5A5560]/50">
+        <div className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#FAED26]/6 blur-3xl" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 space-y-4">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-green-50 text-[#48B83D] border border-green-200 text-xs font-bold uppercase tracking-wider shadow-2xs">
-                <TrendingUp className="w-3.5 h-3.5" />
-                Corporate Governance & Growth Architecture
+            <div className="lg:col-span-7 space-y-5">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded bg-[#2E2134] text-[#FAED26] border border-[#FAED26]/40 text-xs font-bold uppercase tracking-widest">
+                <TrendingUp className="w-3.5 h-3.5 text-[#FAED26]" />
+                Corporate Governance &amp; Growth Architecture
               </span>
-              <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Sustainable Scale, Zero-Incident Culture, and <span className="text-[#48B83D]">Institutional Integrity</span>
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase text-[#F5F2F5] tracking-wide leading-[1.03]">
+                Sustainable Scale, Zero-Incident Culture, and{" "}
+                <span className="text-[#FAED26]">Institutional Integrity</span>
               </h1>
-              <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-                Founded in 2012, Speedways Fleet & Travel Management Pvt. Ltd. operates one of India’s most resilient enterprise mobility operations, combining tech-enabled SaaS dispatch with certified Pan-India ground execution.
+              <p className="text-base sm:text-lg text-[#9D8D8F] leading-relaxed">
+                Founded in 2012, Speedways Fleet &amp; Travel Management Pvt. Ltd. operates one of India’s most resilient enterprise mobility operations, combining tech-enabled SaaS dispatch with certified Pan-India ground execution.
               </p>
 
               <div className="pt-2 flex flex-wrap gap-4">
                 <Link
                   href="/contact"
-                  className="px-6 py-3 rounded-full bg-[#48B83D] hover:bg-[#3ea534] text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md shadow-green-500/20"
+                  className="px-6 py-3.5 rounded-lg bg-[#FAED26] hover:bg-[#f5e50f] text-[#2E2134] font-bold text-xs uppercase tracking-wider transition-all shadow-[0_8px_24px_rgba(250,237,38,0.28)]"
                 >
                   Connect with Board Office
                 </Link>
                 <Link
                   href="/sustainability"
-                  className="px-6 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs uppercase tracking-wider border border-slate-200 shadow-2xs transition-all flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-lg bg-[#2E2134]/75 hover:bg-[#FAED26] text-[#F5F2F5] hover:text-[#2E2134] font-bold text-xs uppercase tracking-wider border border-[#FAED26]/55 transition-all flex items-center gap-2 group"
                 >
-                  <Leaf className="w-4 h-4 text-green-600" />
+                  <Leaf className="w-4 h-4 text-[#FAED26] group-hover:text-[#2E2134] transition-colors" />
                   <span>ESG Transition Roadmap</span>
                 </Link>
               </div>
@@ -64,172 +60,179 @@ export default function InvestorsPage() {
 
             {/* Right Showcase: Executive Fleet Presence */}
             <div className="lg:col-span-5 relative group">
-              <div className="absolute -inset-2 bg-gradient-to-tr from-green-500/20 to-emerald-400/10 rounded-3xl blur-xl opacity-70 group-hover:opacity-100 transition-opacity"></div>
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-slate-100">
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-[#FAED26]/45 bg-[#2E2134]">
                 <Image
                   src="/images/vip-fleet-lineup.jpg"
                   alt="Speedways Institutional Fleet Staging and Enterprise Governance"
                   width={720}
                   height={480}
-                  className="w-full h-[300px] sm:h-[360px] object-cover group-hover:scale-102 transition-transform duration-500"
+                  className="w-full h-[300px] sm:h-[360px] object-cover cinematic-photo-grade group-hover:scale-103 transition-transform duration-700"
                   priority
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent pointer-events-none"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2E2134] via-[#46344E]/35 to-[#2E2134]/25 pointer-events-none" />
 
-                <div className="absolute bottom-4 left-4 right-4 text-white text-xs flex items-center justify-between">
-                  <span className="px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 font-semibold">
+                <div className="absolute bottom-4 left-4 right-4 text-[#F5F2F5] text-xs flex items-center justify-between gap-2">
+                  <span className="px-3 py-1.5 rounded-lg bg-[#2E2134]/85 backdrop-blur-md border border-[#FAED26]/35 font-semibold">
                     185+ Cities Network Scale
                   </span>
-                  <span className="px-2.5 py-1 rounded-full bg-green-500 text-white font-mono font-bold text-[11px] shadow-xs">
+                  <span className="px-3 py-1 rounded bg-[#FAED26] text-[#2E2134] font-mono font-extrabold text-[11px] shadow-md">
                     Est. 2012
                   </span>
                 </div>
               </div>
 
               {/* Floating Badge */}
-              <div className="absolute -bottom-4 -left-3 sm:-left-5 bg-white/95 backdrop-blur-md px-4 py-2.5 rounded-2xl shadow-xl border border-green-200 flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-green-100 text-green-700 flex items-center justify-center font-bold text-xs">
+              <div className="mt-4 sm:mt-0 sm:absolute sm:-bottom-4 sm:-left-5 bg-[#2E2134]/95 backdrop-blur-md px-4 py-3 rounded-xl shadow-2xl border border-[#FAED26]/45 flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-[#FAED26] text-[#2E2134] flex items-center justify-center font-extrabold text-xs">
                   SLA
                 </div>
                 <div>
-                  <div className="text-xs font-bold text-slate-900">96.8% Client Retention Rate</div>
-                  <div className="text-[10px] text-slate-500">Long-Term Master Service Agreements</div>
+                  <div className="text-xs font-bold text-[#F5F2F5]">96.8% Client Retention Rate</div>
+                  <div className="text-[10px] text-[#9D8D8F]">Long-Term Master Service Agreements</div>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Key Operational Pillars */}
-          <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
-            <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs">
-              <div className="text-3xl sm:text-4xl font-black text-slate-900">
+          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+            <div className="p-6 rounded-xl bg-[#2E2134] border border-[#5A5560]/60 hover-border-flow card-premium-shadow">
+              <div className="font-display text-4xl sm:text-5xl font-bold text-[#F5F2F5]">
                 <AnimatedNumber value={14} suffix="+" duration={1600} />
               </div>
-              <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">
+              <div className="text-xs font-bold text-[#FAED26] uppercase tracking-wider mt-1.5">
                 Years Operating
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">Established in 2012</p>
+              <p className="text-[11px] text-[#9D8D8F] mt-0.5">Established in 2012</p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs">
-              <div className="text-3xl sm:text-4xl font-black text-[#48B83D]">
+            <div className="p-6 rounded-xl bg-[#2E2134] border border-[#5A5560]/60 hover-border-flow card-premium-shadow">
+              <div className="font-display text-4xl sm:text-5xl font-bold text-[#FAED26]">
                 <AnimatedNumber value={185} suffix="+" duration={1600} />
               </div>
-              <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">
+              <div className="text-xs font-bold text-[#F5F2F5] uppercase tracking-wider mt-1.5">
                 Cities Network
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">Tier 1, 2 & 3 Metros</p>
+              <p className="text-[11px] text-[#9D8D8F] mt-0.5">Tier 1, 2 &amp; 3 Metros</p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs">
-              <div className="text-3xl sm:text-4xl font-black text-slate-900">
+            <div className="p-6 rounded-xl bg-[#2E2134] border border-[#5A5560]/60 hover-border-flow card-premium-shadow">
+              <div className="font-display text-4xl sm:text-5xl font-bold text-[#F5F2F5]">
                 <AnimatedNumber value={96.8} decimals={1} suffix="%" duration={1600} />
               </div>
-              <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">
+              <div className="text-xs font-bold text-[#FAED26] uppercase tracking-wider mt-1.5">
                 Client Retention
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">Long-term Master Service Agreements</p>
+              <p className="text-[11px] text-[#9D8D8F] mt-0.5">Long-term Master Service Agreements</p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-white border border-slate-200 shadow-xs">
-              <div className="text-3xl sm:text-4xl font-black text-[#48B83D]">
+            <div className="p-6 rounded-xl bg-[#2E2134] border border-[#5A5560]/60 hover-border-flow card-premium-shadow">
+              <div className="font-display text-4xl sm:text-5xl font-bold text-[#FAED26]">
                 <AnimatedNumber value={100} suffix="%" duration={1600} />
               </div>
-              <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mt-1">
+              <div className="text-xs font-bold text-[#F5F2F5] uppercase tracking-wider mt-1.5">
                 Statutory Compliance
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">ISO 9001, 14001 & 27001</p>
+              <p className="text-[11px] text-[#9D8D8F] mt-0.5">ISO 9001, 14001 &amp; 27001</p>
             </div>
           </div>
         </div>
       </section>
 
       {/* 3. Operational Governance & Compliance Grid */}
-      <section className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-green-600 block mb-1">
-            Enterprise Governance Model
-          </span>
-          <h2 className="text-2xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            Institutional Rigor & Audited Transparency
-          </h2>
-          <p className="text-slate-600 text-sm mt-2">
-            Speedways enforces zero-compromise audit standards across vehicle roadworthiness, chauffeur statutory verification, client data privacy, and GST compliance.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center mb-6">
-                <ShieldCheck className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-2">Quality & Environment (ISO 9001 & 14001)</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Standard operating procedures governing preventive maintenance schedules, tire tread depth limits, vehicle hygiene sanitization, and green fleet procurement guidelines.
-              </p>
-            </div>
-            <div className="pt-6 border-t border-slate-200/80 mt-6 flex items-center justify-between text-xs">
-              <span className="text-slate-500 font-medium">Standardized Quality</span>
-              <span className="font-bold text-green-700">Certified Audits</span>
-            </div>
+      <section className="py-16 sm:py-24 bg-[#392A40] border-b border-[#5A5560]/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mb-12">
+            <span className="text-xs font-bold uppercase tracking-widest text-[#2E2134] bg-[#FAED26] px-3 py-1 rounded inline-block mb-3">
+              Enterprise Governance Model
+            </span>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-[#F5F2F5] tracking-wide">
+              Institutional Rigor &amp; Audited Transparency
+            </h2>
+            <p className="text-[#9D8D8F] text-sm sm:text-base mt-2">
+              Speedways enforces zero-compromise audit standards across vehicle roadworthiness, chauffeur statutory verification, client data privacy, and GST compliance.
+            </p>
           </div>
 
-          <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center mb-6">
-                <FileCheck className="w-6 h-6" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-8 rounded-2xl bg-[#2E2134] border border-[#5A5560]/60 hover-border-flow card-premium-shadow flex flex-col justify-between group">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-[#FAED26] text-[#2E2134] flex items-center justify-center mb-6 shadow-[0_4px_14px_rgba(250,237,38,0.25)]">
+                  <ShieldCheck className="w-6 h-6" />
+                </div>
+                <h3 className="font-display text-xl font-bold uppercase text-[#F5F2F5] mb-2 tracking-wide group-hover:text-[#FAED26] transition-colors">
+                  Quality &amp; Environment (ISO 9001 &amp; 14001)
+                </h3>
+                <p className="text-xs sm:text-sm text-[#9D8D8F] leading-relaxed">
+                  Standard operating procedures governing preventive maintenance schedules, tire tread depth limits, vehicle hygiene sanitization, and green fleet procurement guidelines.
+                </p>
               </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-2">Information Security (ISO 27001)</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                End-to-end encryption of employee commuter rosters, geofenced OTP duty slips, trip telemetry logs, and customer corporate travel payment records.
-              </p>
+              <div className="pt-6 border-t border-[#5A5560]/40 mt-6 flex items-center justify-between text-xs">
+                <span className="text-[#9D8D8F] font-medium">Standardized Quality</span>
+                <span className="font-bold text-[#FAED26]">Certified Audits</span>
+              </div>
             </div>
-            <div className="pt-6 border-t border-slate-200/80 mt-6 flex items-center justify-between text-xs">
-              <span className="text-slate-500 font-medium">Data Privacy & e-DTR</span>
-              <span className="font-bold text-green-700">Encrypted Cloud</span>
-            </div>
-          </div>
 
-          <div className="p-8 rounded-3xl bg-slate-50 border border-slate-200/90 flex flex-col justify-between">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-green-100 text-green-700 flex items-center justify-center mb-6">
-                <Leaf className="w-6 h-6" />
+            <div className="p-8 rounded-2xl bg-[#2E2134] border border-[#5A5560]/60 hover-border-flow card-premium-shadow flex flex-col justify-between group">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-[#FAED26] text-[#2E2134] flex items-center justify-center mb-6 shadow-[0_4px_14px_rgba(250,237,38,0.25)]">
+                  <FileCheck className="w-6 h-6" />
+                </div>
+                <h3 className="font-display text-xl font-bold uppercase text-[#F5F2F5] mb-2 tracking-wide group-hover:text-[#FAED26] transition-colors">
+                  Information Security (ISO 27001)
+                </h3>
+                <p className="text-xs sm:text-sm text-[#9D8D8F] leading-relaxed">
+                  End-to-end encryption of employee commuter rosters, geofenced OTP duty slips, trip telemetry logs, and customer corporate travel payment records.
+                </p>
               </div>
-              <h3 className="text-lg font-bold text-slate-900 mb-2">Net-Zero EV Fleet Transition</h3>
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Capital deployment plan committing to 60% electric fleet expansion across major IT campus corridors by 2028, delivering actionable Scope 1 & 2 carbon abatement data.
-              </p>
+              <div className="pt-6 border-t border-[#5A5560]/40 mt-6 flex items-center justify-between text-xs">
+                <span className="text-[#9D8D8F] font-medium">Data Privacy &amp; e-DTR</span>
+                <span className="font-bold text-[#FAED26]">Encrypted Cloud</span>
+              </div>
             </div>
-            <div className="pt-6 border-t border-slate-200/80 mt-6 flex items-center justify-between text-xs">
-              <span className="text-slate-500 font-medium">ESG Alignment</span>
-              <span className="font-bold text-green-700">Scope 1/2 Reductions</span>
+
+            <div className="p-8 rounded-2xl bg-[#2E2134] border border-[#5A5560]/60 hover-border-flow card-premium-shadow flex flex-col justify-between group">
+              <div>
+                <div className="w-12 h-12 rounded-xl bg-[#FAED26] text-[#2E2134] flex items-center justify-center mb-6 shadow-[0_4px_14px_rgba(250,237,38,0.25)]">
+                  <Leaf className="w-6 h-6" />
+                </div>
+                <h3 className="font-display text-xl font-bold uppercase text-[#F5F2F5] mb-2 tracking-wide group-hover:text-[#FAED26] transition-colors">
+                  Net-Zero EV Fleet Transition
+                </h3>
+                <p className="text-xs sm:text-sm text-[#9D8D8F] leading-relaxed">
+                  Capital deployment plan committing to 60% electric fleet expansion across major IT campus corridors by 2028, delivering actionable Scope 1 &amp; 2 carbon abatement data.
+                </p>
+              </div>
+              <div className="pt-6 border-t border-[#5A5560]/40 mt-6 flex items-center justify-between text-xs">
+                <span className="text-[#9D8D8F] font-medium">ESG Alignment</span>
+                <span className="font-bold text-[#FAED26]">Scope 1/2 Reductions</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* 4. Contact & Inquiries */}
-      <section className="py-16 bg-slate-900 text-white">
+      <section className="py-16 bg-[#2E2134] border-t border-[#FAED26]/25">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-widest text-[#48B83D] block mb-2">
-              Investor Relations & Corporate Inquiries
+            <span className="text-xs font-bold uppercase tracking-widest text-[#FAED26] block mb-2">
+              Investor Relations &amp; Corporate Inquiries
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
-              Speedways Fleet & Travel Management Pvt. Ltd.
+            <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase text-[#F5F2F5] tracking-wide">
+              Speedways Fleet &amp; Travel Management Pvt. Ltd.
             </h2>
-            <p className="text-xs text-slate-400 mt-2">
+            <p className="text-xs sm:text-sm text-[#9D8D8F] mt-2">
               Registered Corporate Office: Mumbai, Maharashtra, India.
             </p>
 
             <div className="mt-8 space-y-3">
-              <div className="flex items-center gap-3 text-xs text-slate-300">
-                <PhoneCall className="w-4 h-4 text-[#48B83D]" />
+              <div className="flex items-center gap-3 text-xs sm:text-sm text-[#F5F2F5]">
+                <PhoneCall className="w-4 h-4 text-[#FAED26]" />
                 <span>Executive Office Hotline: +91 9820630817</span>
               </div>
-              <div className="flex items-center gap-3 text-xs text-slate-300">
-                <Mail className="w-4 h-4 text-[#48B83D]" />
+              <div className="flex items-center gap-3 text-xs sm:text-sm text-[#F5F2F5]">
+                <Mail className="w-4 h-4 text-[#FAED26]" />
                 <span>Corporate Email: info@speedwaysftm.com</span>
               </div>
             </div>
@@ -237,7 +240,7 @@ export default function InvestorsPage() {
             <div className="mt-8">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#48B83D] hover:bg-[#3ea534] text-white font-bold text-xs uppercase tracking-wider transition-all"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#FAED26] hover:bg-[#f5e50f] text-[#2E2134] font-bold text-xs uppercase tracking-wider transition-all shadow-[0_8px_24px_rgba(250,237,38,0.28)]"
               >
                 <span>Request Governance Dossier</span>
                 <ArrowRight className="w-3.5 h-3.5" />
