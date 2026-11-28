@@ -221,7 +221,7 @@ export default function HomePage() {
           />
 
           {/* Layered Editorial Hero Copy */}
-          <div className="relative z-10 w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-6 xl:px-8 py-8 sm:py-10 lg:py-12">
+          <div className="relative z-10 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 xl:px-16 py-10 sm:py-12 lg:py-14">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}

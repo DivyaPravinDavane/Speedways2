@@ -127,8 +127,8 @@ export default function Navbar() {
       }`}
     >
       {/* Top Corporate Utility Bar */}
-      <div className="bg-[#261A2C] text-[#9D8D8F] text-[11px] py-1 px-4 sm:px-6 lg:px-6 xl:px-8 border-b border-[#5A5560]/40 hidden md:block">
-        <div className="w-full max-w-[1536px] mx-auto flex items-center justify-between">
+      <div className="bg-[#261A2C] text-[#9D8D8F] text-[11px] py-1 px-6 sm:px-10 lg:px-12 xl:px-16 border-b border-[#5A5560]/40 hidden md:block">
+        <div className="w-full max-w-[1440px] mx-auto flex items-center justify-between">
           <div className="flex items-center gap-4 text-[#9D8D8F] font-medium">
             <a href="tel:9820630817" className="flex items-center gap-1.5 hover:text-[#FAED26] transition-colors">
               <PhoneCall className="w-3 h-3 text-[#FAED26]" />
@@ -153,7 +153,7 @@ export default function Navbar() {
       </div>
 
       {/* 1. MAIN NAVBAR */}
-      <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-6 xl:px-8">
+      <div className="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-12 xl:px-16">
         <div className="flex items-center justify-between gap-2 lg:gap-3 xl:gap-6 h-[64px]">
           {/* Brand Logo (Official SPEEDWAYS Logo) */}
           <Link
