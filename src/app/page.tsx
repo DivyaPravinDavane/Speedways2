@@ -187,10 +187,10 @@ export default function HomePage() {
         <div id="hero" className="absolute top-0 pointer-events-none" />
 
         {/* 1.1 Full-Width Cinematic Photographic Hero */}
-        <div className="relative min-h-[580px] sm:min-h-[640px] lg:min-h-[700px] flex items-center overflow-hidden border-b border-[#FAED26]/25">
+        <div className="relative min-h-[500px] sm:min-h-[540px] lg:min-h-[min(calc(100svh-96px),660px)] flex items-center overflow-hidden border-b border-[#FAED26]/25">
           {/* Full-Bleed Background Campaign Photograph */}
           <motion.div
-            initial={{ scale: 1.06, opacity: 0.85 }}
+            initial={{ scale: 1.05, opacity: 0.85 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
             className="absolute inset-0"
@@ -199,7 +199,7 @@ export default function HomePage() {
               src="/images/hero-sedan.jpg"
               alt="Speedways Executive Corporate Mobility Fleet with Chauffeur outside modern corporate headquarters"
               fill
-              className="object-cover object-center lg:object-right"
+              className="object-cover object-[68%_center] lg:object-right"
               priority
             />
           </motion.div>
@@ -209,33 +209,33 @@ export default function HomePage() {
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(95deg, rgba(46,33,52,0.94) 0%, rgba(70,52,78,0.82) 38%, rgba(70,52,78,0.42) 68%, rgba(46,33,52,0.28) 100%)",
+                "linear-gradient(95deg, rgba(46,33,52,0.95) 0%, rgba(70,52,78,0.84) 38%, rgba(70,52,78,0.42) 66%, rgba(46,33,52,0.22) 100%)",
             }}
           />
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                "linear-gradient(180deg, rgba(46,33,52,0.45) 0%, transparent 25%, transparent 72%, rgba(70,52,78,0.95) 100%)",
+                "linear-gradient(180deg, rgba(46,33,52,0.4) 0%, transparent 22%, transparent 74%, rgba(70,52,78,0.94) 100%)",
             }}
           />
 
           {/* Layered Editorial Hero Copy */}
-          <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+          <div className="relative z-10 w-full max-w-[1536px] mx-auto px-4 sm:px-6 lg:px-6 xl:px-8 py-8 sm:py-10 lg:py-12">
             <motion.div
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: "easeOut" }}
-              className="max-w-2xl space-y-6"
+              className="max-w-xl xl:max-w-2xl space-y-4 sm:space-y-5"
             >
               {/* Main Headline */}
               <motion.h1
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.15, ease: "easeOut" }}
-                className="font-display text-5xl sm:text-6xl lg:text-[74px] font-bold uppercase text-[#F5F2F5] tracking-wide leading-[0.98]"
+                className="font-display text-[38px] sm:text-5xl lg:text-[56px] xl:text-[64px] font-bold uppercase text-[#F5F2F5] tracking-wide leading-[0.98]"
               >
-                Moving People.{" "}
+                <span className="block sm:whitespace-nowrap">Moving People.</span>
                 <motion.span
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -248,53 +248,53 @@ export default function HomePage() {
 
               {/* Subtitle */}
               <motion.p
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.25, ease: "easeOut" }}
-                className="text-lg sm:text-xl text-[#F5F2F5]/95 font-medium leading-relaxed max-w-xl"
+                className="text-base sm:text-lg lg:text-xl text-[#F5F2F5]/95 font-medium leading-snug max-w-xl"
               >
                 Your Trusted Partner in Car Rental &amp; Corporate Employee Transportation.
               </motion.p>
 
               {/* Punchline */}
               <motion.p
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.32, ease: "easeOut" }}
-                className="text-sm sm:text-base text-[#9D8D8F] font-semibold tracking-wide"
+                className="text-xs sm:text-sm lg:text-base text-[#E2D9DC] font-semibold tracking-wide"
               >
                 Reliable Rides. Safe Journeys. Smarter Mobility.
               </motion.p>
 
               {/* Category Pills */}
               <motion.div
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.38, ease: "easeOut" }}
-                className="flex flex-wrap items-center gap-2.5 pt-1"
+                className="flex flex-wrap items-center gap-2 pt-0.5"
               >
-                <span className="px-3.5 py-1.5 rounded text-xs font-bold uppercase tracking-wider bg-[#2E2134]/80 backdrop-blur-md text-[#FAED26] border border-[#FAED26]/40">
+                <span className="px-3 py-1 rounded text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-[#2E2134]/85 backdrop-blur-md text-[#FAED26] border border-[#FAED26]/40">
                   Car Rental
                 </span>
-                <span className="px-3.5 py-1.5 rounded text-xs font-bold uppercase tracking-wider bg-[#2E2134]/80 backdrop-blur-md text-[#FAED26] border border-[#FAED26]/40">
+                <span className="px-3 py-1 rounded text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-[#2E2134]/85 backdrop-blur-md text-[#FAED26] border border-[#FAED26]/40">
                   Employee Transport
                 </span>
-                <span className="px-3.5 py-1.5 rounded text-xs font-bold uppercase tracking-wider bg-[#2E2134]/80 backdrop-blur-md text-[#FAED26] border border-[#FAED26]/40">
+                <span className="px-3 py-1 rounded text-[11px] sm:text-xs font-bold uppercase tracking-wider bg-[#2E2134]/85 backdrop-blur-md text-[#FAED26] border border-[#FAED26]/40">
                   Corporate Mobility
                 </span>
               </motion.div>
 
               {/* Hero Action Buttons */}
               <motion.div
-                initial={{ opacity: 0, y: 18 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.42, ease: "easeOut" }}
-                className="flex flex-wrap items-center gap-3.5 pt-2"
+                className="flex flex-wrap items-center gap-3 pt-1"
               >
                 <button
                   type="button"
                   onClick={() => scrollToSection("enquiry")}
-                  className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#FAED26] hover:bg-[#f5e50f] text-[#2E2134] font-bold text-sm sm:text-base shadow-[0_8px_28px_rgba(250,237,38,0.3)] hover:shadow-[0_12px_34px_rgba(250,237,38,0.48)] active:scale-98 transition-all duration-200 cursor-pointer group"
+                  className="inline-flex items-center justify-center gap-2.5 px-6 py-3 rounded-lg bg-[#FAED26] hover:bg-[#f5e50f] text-[#2E2134] font-bold text-sm sm:text-base shadow-[0_8px_28px_rgba(250,237,38,0.3)] hover:shadow-[0_12px_34px_rgba(250,237,38,0.48)] active:scale-98 transition-all duration-200 cursor-pointer group"
                 >
                   <Headphones className="w-5 h-5 text-[#2E2134] group-hover:scale-110 transition-transform" />
                   <span>Talk to Our Experts</span>
@@ -302,7 +302,7 @@ export default function HomePage() {
 
                 <Link
                   href="/about-us"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#2E2134]/65 hover:bg-[#FAED26] backdrop-blur-md border border-[#FAED26]/65 text-[#F5F2F5] hover:text-[#2E2134] font-bold text-sm sm:text-base transition-all duration-200 cursor-pointer group"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#2E2134]/70 hover:bg-[#FAED26] backdrop-blur-md border border-[#FAED26]/65 text-[#F5F2F5] hover:text-[#2E2134] font-bold text-sm sm:text-base transition-all duration-200 cursor-pointer group"
                 >
                   <span>About Speedways</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
